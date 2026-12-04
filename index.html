@@ -1088,10 +1088,6 @@
       gap: 16px;
     }
 
-    .mobile-bottom-contact {
-      display: none;
-    }
-
     @media (max-width: 860px) {
       .hero-grid, .sheet-main-grid { grid-template-columns: 1fr; }
       .sheet-cover { max-width: 190px; margin: 0 auto; }
@@ -1108,30 +1104,6 @@
       .logo { height: 62px; }
       header.scrolled .logo { height: 42px; }
       .hero-banner-logo img { height: 64px; }
-      body { padding-bottom: 58px; }
-      .mobile-bottom-contact {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        background: var(--surface);
-        border-top: 2px solid var(--brand);
-        padding: 10px 14px;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 90;
-        font-size: 0.82rem;
-      }
-      .mobile-bottom-contact a {
-        background: var(--brand);
-        color: #fff;
-        padding: 8px 12px;
-        border-radius: 8px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
     }
   </style>
 </head>
@@ -1279,12 +1251,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Mobilde İletişim Alt Barı -->
-  <div class="mobile-bottom-contact">
-    <span>İletişim: <strong>iletisim@bariyeryayinlari.com</strong></span>
-    <a href="mailto:iletisim@bariyeryayinlari.com">Mail Gönder</a>
-  </div>
 
   <!-- Büyük ve Telefonda Taşmayan Kitap İnceleme Çekmecesi -->
   <div class="inspect-backdrop" id="inspect-drawer" onclick="handleInspectBackdrop(event)">
