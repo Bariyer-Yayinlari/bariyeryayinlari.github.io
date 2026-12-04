@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bariyer Yayınları | YKS Kitapları ve Deneme Takvimi</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="IMG-20261128-WA0040.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -48,6 +49,11 @@
       color: var(--ink);
       line-height: 1.6;
       transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -413,9 +419,21 @@
       font-size: 0.74rem;
       font-weight: 700;
     }
+    .rating-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(24, 16, 18, 0.88);
+      color: #fbbf24;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
     .book-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
     .book-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; }
-    .book-author { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+    .book-author { font-size: 0.87rem; color: var(--muted); margin-bottom: 6px; }
+    .book-qcount { font-size: 0.82rem; font-weight: 600; color: var(--brand); margin-bottom: 14px; }
     .book-footer {
       margin-top: auto;
       display: flex;
@@ -459,11 +477,11 @@
     }
     .add-btn:hover { background: var(--brand); color: #fff; }
 
-    /* Aşağıdan Açılan Kitap İnceleme Çekmecesi (Bottom Sheet) */
+    /* BÜYÜK VE TELEFONDA TAŞMAYAN İNCELEME ÇEKMECESİ */
     .inspect-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(11, 7, 8, 0.68);
+      background: rgba(11, 7, 8, 0.72);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: flex-end;
@@ -478,45 +496,53 @@
       pointer-events: auto;
     }
     .inspect-sheet {
-      width: min(920px, 100%);
-      max-height: 86vh;
+      width: min(1040px, 100%);
+      max-height: 92dvh;
+      height: 92dvh;
       background: var(--surface);
-      border-top: 2px solid var(--brand);
-      border-radius: 22px 22px 0 0;
-      padding: 18px 24px 28px;
-      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.45);
+      border-top: 3px solid var(--brand);
+      border-radius: 24px 24px 0 0;
+      padding: 16px 26px 28px;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.55);
       transform: translateY(100%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .inspect-backdrop.open .inspect-sheet {
       transform: translateY(0);
     }
     .sheet-handle {
-      width: 44px;
+      width: 48px;
       height: 5px;
       border-radius: 999px;
       background: var(--line);
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
     .sheet-header {
+      position: sticky;
+      top: -16px;
+      z-index: 10;
+      background: var(--surface);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
+      padding: 10px 0 14px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .sheet-close {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--ink);
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.05rem;
       cursor: pointer;
     }
     .sheet-close:hover {
@@ -524,14 +550,14 @@
       color: #fff;
       border-color: var(--brand);
     }
-    .sheet-body {
+    .sheet-main-grid {
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
       align-items: start;
     }
     .sheet-cover {
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--line);
       background: var(--surface-2);
@@ -541,6 +567,27 @@
       height: auto;
       display: block;
     }
+    .sheet-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sheet-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .sheet-stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .sheet-stat-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
     .sheet-meta {
       display: flex;
       flex-wrap: wrap;
@@ -549,7 +596,7 @@
     }
     .sheet-desc {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       margin-bottom: 16px;
     }
     .sheet-highlights {
@@ -557,13 +604,143 @@
       display: grid;
       gap: 8px;
       margin-bottom: 20px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     .sheet-highlights li {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      padding: 8px 12px;
+      padding: 10px 14px;
       border-radius: 10px;
+    }
+
+    /* Yorumlar Alanı */
+    .reviews-box {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .reviews-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .review-form {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .review-form-row {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 10px;
+    }
+    .review-input, .review-textarea, .review-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .review-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .reviews-list {
+      display: grid;
+      gap: 10px;
+    }
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+    .review-stars {
+      color: #f59e0b;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    /* Benzer Kitaplar Önerisi */
+    .related-box {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .related-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .related-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+    .related-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .related-top img {
+      width: 48px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .related-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .related-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .related-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand);
     }
 
     /* Yazarlarımız Bölümü */
@@ -737,34 +914,79 @@
     }
     .popup-register-link:hover { background: #991b1b; }
 
-    /* Sepet Çekmecesi */
+    /* SEPET ÇEKMECESİ (BUTON ASLA KAPANMAZ) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(11, 7, 8, 0.65);
+      background: rgba(11, 7, 8, 0.68);
+      backdrop-filter: blur(3px);
       display: none;
       justify-content: flex-end;
-      z-index: 150;
+      z-index: 190;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(400px, 100%);
+      width: min(420px, 100%);
+      height: 100dvh;
+      max-height: 100dvh;
       background: var(--surface);
-      height: 100%;
-      padding: 24px;
+      border-left: 1px solid var(--line);
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      overflow: hidden;
     }
-    .drawer-items { flex: 1; overflow-y: auto; margin: 18px 0; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .drawer-items {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-bottom {
+      flex-shrink: 0;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      background: var(--surface);
+    }
     .cart-item {
       border: 1px solid var(--line);
+      background: var(--surface-2);
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer {
@@ -787,8 +1009,16 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .sheet-body { grid-template-columns: 1fr; }
-      .sheet-cover { max-width: 220px; margin: 0 auto; }
+      .hero-grid, .sheet-main-grid { grid-template-columns: 1fr; }
+      .review-form-row { grid-template-columns: 1fr; }
+      .sheet-cover { max-width: 190px; margin: 0 auto; }
+      .inspect-sheet {
+        width: 100%;
+        height: 94dvh;
+        max-height: 94dvh;
+        padding: 14px 16px 26px;
+        border-radius: 20px 20px 0 0;
+      }
       .nav-links { display: none; }
       .nav { height: 84px; }
       header.scrolled .nav { height: 60px; }
@@ -885,8 +1115,8 @@
             <div class="stat-label">Alan Uzmanı Yazar</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">3 Dönem</div>
-            <div class="stat-label">Deneme Sınavı</div>
+            <div class="stat-num">5.0 ★</div>
+            <div class="stat-label">Tüm Kitaplar Puanı</div>
           </div>
           <div class="stat-box">
             <div class="stat-num">Video</div>
@@ -973,18 +1203,18 @@
     <a href="mailto:iletisim@bariyeryayinlari.com">Mail Gönder</a>
   </div>
 
-  <!-- Aşağıdan Açılan Kitap İnceleme Çekmecesi -->
+  <!-- Büyük ve Telefonda Taşmayan Kitap İnceleme Çekmecesi -->
   <div class="inspect-backdrop" id="inspect-drawer" onclick="handleInspectBackdrop(event)">
     <div class="inspect-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div>
           <span class="badge" id="sheet-badge" style="margin-bottom:4px;"></span>
-          <h3 id="sheet-title" style="font-size:1.3rem;"></h3>
+          <h3 id="sheet-title" style="font-size:1.35rem;"></h3>
         </div>
         <button type="button" class="sheet-close" onclick="closeInspect()" aria-label="İncelemeyi Kapat">✕</button>
       </div>
-      <div class="sheet-body" id="sheet-content"></div>
+      <div id="sheet-body"></div>
     </div>
   </div>
 
@@ -1009,14 +1239,12 @@
   <!-- Sepet Çekmecesi -->
   <div class="drawer-backdrop" id="cart-drawer" onclick="handleBackdropClick(event)">
     <div class="drawer">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3>Sipariş Sepeti</h3>
-          <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; color:var(--ink); cursor:pointer;">✕</button>
-        </div>
-        <div class="drawer-items" id="cart-items"></div>
+      <div class="drawer-top">
+        <h3>Sipariş Sepeti</h3>
+        <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; color:var(--ink); cursor:pointer;">✕</button>
       </div>
-      <div style="border-top:1px solid var(--line); padding-top:16px;">
+      <div class="drawer-items" id="cart-items"></div>
+      <div class="drawer-bottom">
         <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem; margin-bottom:12px;">
           <span>Toplam</span>
           <span id="cart-total">0 TL</span>
@@ -1046,6 +1274,8 @@
         branch: "Tarih",
         session: "TYT",
         author: "Emirhan Demirtaş",
+        questions: 1120,
+        rating: "5.0",
         price: 275,
         img: "IMG-20261204-WA0023.jpg",
         summary: "TYT Tarih müfredatına uyumlu, kronolojik ve yorum-bilgi dengesi kurulmuş özgün sorular içerir.",
@@ -1057,6 +1287,8 @@
         branch: "Fizik",
         session: "AYT",
         author: "Ömer Dönmez",
+        questions: 1480,
+        rating: "5.0",
         price: 310,
         img: "IMG-20261204-WA0024.jpg",
         summary: "AYT Fizik konularında formül mantığını ve çok adımlı muhakemeyi güçlendiren kapsamlı soru bankası.",
@@ -1068,6 +1300,8 @@
         branch: "Matematik",
         session: "TYT",
         author: "Mehmet Fatih Kavacık",
+        questions: 1850,
+        rating: "5.0",
         price: 340,
         img: "IMG-20261204-WA0025.jpg",
         summary: "Temel kavramlardan problemlere kadar hız, dikkat ve analitik düşünmeyi geliştiren TYT Matematik kaynağı.",
@@ -1079,6 +1313,8 @@
         branch: "Biyoloji",
         session: "AYT",
         author: "Ömer Dönmez, Yunus Emre Çiftçi",
+        questions: 1360,
+        rating: "5.0",
         price: 300,
         img: "IMG-20261204-WA0026.jpg",
         summary: "Sistemler, genden proteine ve ekoloji konularını ince ayrıntı ve şekil yorumlarıyla ele alan soru bankası.",
@@ -1090,6 +1326,8 @@
         branch: "Edebiyat",
         session: "AYT",
         author: "Mehmet Akif Atasoy, Yunus Emre Çelik",
+        questions: 1420,
+        rating: "5.0",
         price: 295,
         img: "IMG-20261204-WA0028.jpg",
         summary: "Edebi akımlar, sanatçılar, eser-özellik eşleştirmeleri ve şiir/nesir analizlerini kapsayan AYT kaynağı.",
@@ -1101,6 +1339,8 @@
         branch: "Kimya",
         session: "AYT",
         author: "Yunus Emre Çiftçi",
+        questions: 1390,
+        rating: "5.0",
         price: 295,
         img: "IMG-20261204-WA0027.jpg",
         summary: "Modern atom teorisinden organik kimyaya kadar hesaplama ve kavramsal soruları bir arada sunar.",
@@ -1112,6 +1352,8 @@
         branch: "Din Kültürü ve Ahlak Bilgisi",
         session: "TYT-AYT",
         author: "Yusuf Emre Ceyhan",
+        questions: 940,
+        rating: "5.0",
         price: 210,
         img: "IMG-20261204-WA0029.jpg",
         summary: "Hem TYT hem AYT kapsamındaki kavramları, ayet/hadis yorumlarını ve ahlaki ilkeleri kapsar.",
@@ -1123,6 +1365,8 @@
         branch: "Felsefe ve Grubu",
         session: "TYT-AYT",
         author: "Yusuf Emre Ceyhan",
+        questions: 1080,
+        rating: "5.0",
         price: 240,
         img: "IMG-20261204-WA0030.jpg",
         summary: "Felsefe, Psikoloji, Sosyoloji ve Mantık başlıklarını kavram netliğiyle pekiştiren kaynak.",
@@ -1134,6 +1378,8 @@
         branch: "Coğrafya",
         session: "TYT",
         author: "Mert Çelik",
+        questions: 1150,
+        rating: "5.0",
         price: 260,
         img: "IMG-20261204-WA0031.jpg",
         summary: "Harita okuma, iklim-yer şekilleri ve doğal afetler konularında görsel yorum becerisi kazandıran kitap.",
@@ -1145,6 +1391,8 @@
         branch: "Türkçe",
         session: "TYT",
         author: "Mehmet Akif Atasoy",
+        questions: 1640,
+        rating: "5.0",
         price: 290,
         img: "IMG-20261204-WA0032.jpg",
         summary: "Dil bilgisi kuralları ve anlam bilgisini sınav süresini verimli kullanmaya odaklanarak işleyen soru bankası.",
@@ -1156,6 +1404,8 @@
         branch: "Fizik",
         session: "TYT",
         author: "Muhammed Furkan Maviş",
+        questions: 1320,
+        rating: "5.0",
         price: 305,
         img: "IMG-20261204-WA0033.jpg",
         summary: "Günlük hayattan fizik örnekleriyle temel kavramları sağlamlaştıran TYT Fizik soru bankası.",
@@ -1167,6 +1417,8 @@
         branch: "Matematik",
         session: "AYT",
         author: "Mehmet Fatih Kavacık",
+        questions: 1920,
+        rating: "5.0",
         price: 350,
         img: "IMG-20261204-WA0034.jpg",
         summary: "Fonksiyon, trigonometri, dizi, logaritma, limit, türev ve integral konularında derinleşen kaynak.",
@@ -1178,6 +1430,8 @@
         branch: "Kimya",
         session: "TYT",
         author: "Yunus Emre Çiftçi",
+        questions: 1260,
+        rating: "5.0",
         price: 290,
         img: "IMG-20261204-WA0035.jpg",
         summary: "Kimya bilimi, atom, periyodik sistem, kimyasal türler ve mol kavramını sistematik biçimde pekiştirir.",
@@ -1189,6 +1443,8 @@
         branch: "Biyoloji",
         session: "TYT",
         author: "Ömer Dönmez",
+        questions: 1240,
+        rating: "5.0",
         price: 290,
         img: "IMG-20261204-WA0036.jpg",
         summary: "Canlıların temel bileşenleri, hücre, kalıtım ve ekosistem konularına odaklanan TYT Biyoloji kaynağı.",
@@ -1200,6 +1456,8 @@
         branch: "Tarih",
         session: "TYT",
         author: "Emirhan Demirtaş",
+        questions: 1180,
+        rating: "5.0",
         price: 275,
         img: "IMG-20261204-WA0037.jpg",
         summary: "Tarih bilimine girişten çağdaş gelişmelere kadar sebep-sonuç ilişkisi kuran alternatif baskı soru bankası.",
@@ -1211,6 +1469,8 @@
         branch: "Geometri",
         session: "TYT-AYT",
         author: "Mehmet Fatih Kavacık, Muhammed Furkan Maviş",
+        questions: 1710,
+        rating: "5.0",
         price: 330,
         img: "IMG-20261204-WA0038.jpg",
         summary: "Üçgenler, çokgenler, çember, katı cisimler ve analitik geometriyi tek çizgide buluşturan kitap.",
@@ -1222,6 +1482,8 @@
         branch: "Paragraf",
         session: "TYT",
         author: "Mehmet Akif Atasoy, Yunus Emre Çelik",
+        questions: 1550,
+        rating: "5.0",
         price: 265,
         img: "IMG-20261204-WA0039.jpg",
         summary: "Okuma hızını ve ana düşünce/yardımcı düşünce yakalama becerisini artıran paragraf bankası.",
@@ -1233,12 +1495,58 @@
         branch: "Coğrafya",
         session: "AYT",
         author: "Mert Çelik",
+        questions: 1210,
+        rating: "5.0",
         price: 265,
         img: "WA_1796403741901.jpg",
         summary: "Biyoçeşitlilik, küresel ortamlar, bölge türleri ve Türkiye'nin ekonomik coğrafyasını kapsayan AYT kitabı.",
         highlights: ["Beşeri ve ekonomik coğrafya analizleri", "Yeni müfredat uyumlu soru kalıpları", "Video çözümlü"]
       }
     ];
+
+    /* Varsayılan yorumlar: Emirhan Demirtaş kitaplarında diğerlerinden daha fazla yorum var */
+    const initialReviews = {
+      1: [
+        { author: "Kaan Y.", text: "Emirhan hocanın kronoloji ve yorum kurgusu netlerimi ciddi artırdı." },
+        { author: "Selin A.", text: "ÖSYM'nin çeldirici mantığına çok yakın sorular var, tekrar için birebir." },
+        { author: "Burak T.", text: "Kısa hatırlatma notları sayesinde unuttuğum konuları hızlıca toparladım." },
+        { author: "Ece K.", text: "Soru sıralaması kolaydan zora çok dengeli ilerlemiş." }
+      ],
+      15: [
+        { author: "Mertcan D.", text: "İnkılap ve çağdaş tarih testleri tam sınav ayarında, kesinlikle öneririm." },
+        { author: "Zeynep Ö.", text: "Sebep-sonuç ilişkisi kurduran sorular ezber yapmadan öğrenmeyi sağlıyor." },
+        { author: "Arda N.", text: "Çözümleri akıcı ve anlaşılır, vakit kaybettirmiyor." },
+        { author: "İrem S.", text: "Tarih adına çözdüğüm en düzenli soru bankalarından biri." }
+      ]
+    };
+
+    const fallbackReviewPool = [
+      { author: "Deniz B.", text: "Soru kalitesi ve kademeli zorluk yapısı gayet başarılı." },
+      { author: "Eren G.", text: "Konuyu bitirdikten sonra eksikleri görmek için çok iyi kaynak." }
+    ];
+
+    function getReviewsForBook(book) {
+      const saved = JSON.parse(localStorage.getItem("bariyer_book_reviews") || "{}");
+      if (Array.isArray(saved[book.id])) return saved[book.id];
+      if (initialReviews[book.id]) return [...initialReviews[book.id]];
+      const idx = book.id % fallbackReviewPool.length;
+      return [
+        fallbackReviewPool[idx],
+        fallbackReviewPool[(idx + 1) % fallbackReviewPool.length]
+      ];
+    }
+
+    function saveReviewForBook(bookId, authorName, commentText) {
+      const currentBook = books.find(b => b.id === bookId);
+      const list = getReviewsForBook(currentBook);
+      list.unshift({
+        author: authorName || "Öğrenci",
+        text: commentText
+      });
+      const saved = JSON.parse(localStorage.getItem("bariyer_book_reviews") || "{}");
+      saved[bookId] = list;
+      localStorage.setItem("bariyer_book_reviews", JSON.stringify(saved));
+    }
 
     const exams = [
       {
@@ -1274,6 +1582,14 @@
     let activeSession = "ALL";
     let searchQuery = "";
     let cart = [];
+    let currentInspectedBookId = null;
+
+    function syncBodyScrollLock() {
+      const inspectOpen = document.getElementById("inspect-drawer").classList.contains("open");
+      const cartOpen = document.getElementById("cart-drawer").classList.contains("open");
+      const popupOpen = document.getElementById("welcome-popup").classList.contains("open");
+      document.body.classList.toggle("modal-open", inspectOpen || cartOpen || popupOpen);
+    }
 
     /* Sistem Temasına Göre Başlangıç */
     function initTheme() {
@@ -1300,7 +1616,7 @@
       if (btn) btn.textContent = isDark ? "☀️ Açık" : "🌙 Karanlık";
     }
 
-    /* Logonun Beyaz Arka Planını Kaldırma */
+    /* Logonun Beyaz Arka Planını Kaldırma & Favicon */
     function cleanLogoBackgrounds() {
       const imgs = document.querySelectorAll(".brand-logo-img");
       const srcImg = new Image();
@@ -1322,6 +1638,22 @@
           ctx.putImageData(imgData, 0, 0);
           const transparentUrl = canvas.toDataURL("image/png");
           imgs.forEach(el => { el.src = transparentUrl; });
+
+          const favCanvas = document.createElement("canvas");
+          favCanvas.width = 64;
+          favCanvas.height = 64;
+          const fctx = favCanvas.getContext("2d");
+          fctx.fillStyle = "#150c0e";
+          fctx.beginPath();
+          fctx.arc(32, 32, 32, 0, Math.PI * 2);
+          fctx.fill();
+          const pad = 7;
+          const scale = Math.min((64 - pad * 2) / srcImg.naturalWidth, (64 - pad * 2) / srcImg.naturalHeight);
+          const w = srcImg.naturalWidth * scale;
+          const h = srcImg.naturalHeight * scale;
+          fctx.drawImage(srcImg, (64 - w) / 2, (64 - h) / 2, w, h);
+          const fav = document.getElementById("dynamic-favicon");
+          if (fav) fav.href = favCanvas.toDataURL("image/png");
         } catch (e) {}
       };
       srcImg.src = "IMG-20261128-WA0040.jpg";
@@ -1394,10 +1726,12 @@
           <div class="book-cover">
             <img src="${book.img}" alt="${book.title}" />
             <span class="book-tag">${book.session} • ${book.branch}</span>
+            <span class="rating-pill">★ ${book.rating}</span>
           </div>
           <div class="book-body">
             <h3 class="book-title">${book.title}</h3>
             <p class="book-author">Yazar: ${book.author}</p>
+            <div class="book-qcount">${book.questions} Soru</div>
             <div class="book-footer">
               <span class="price">${book.price} TL</span>
               <div class="card-btns">
@@ -1410,42 +1744,154 @@
       `).join("");
     }
 
-    /* Aşağıdan Açılan Kitap İnceleme Çekmecesi */
+    /* Benzer Kitaplar Önerisi */
+    function getRelatedBooks(book) {
+      const sameAuthor = books.filter(b =>
+        b.id !== book.id &&
+        book.author.split(",").map(s => s.trim()).some(a => b.author.includes(a))
+      );
+      const sameTopic = books.filter(b =>
+        b.id !== book.id &&
+        !sameAuthor.some(sa => sa.id === b.id) &&
+        (b.branch === book.branch || b.session === book.session)
+      );
+      return [...sameAuthor, ...sameTopic].slice(0, 4);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Büyük İnceleme Çekmecesi */
     function openInspect(id) {
       const book = books.find(b => b.id === id);
       if (!book) return;
+      currentInspectedBookId = book.id;
+
+      const reviews = getReviewsForBook(book);
+      const related = getRelatedBooks(book);
 
       document.getElementById("sheet-badge").textContent = `${book.session} • ${book.branch}`;
       document.getElementById("sheet-title").textContent = book.title;
-      document.getElementById("sheet-content").innerHTML = `
-        <div class="sheet-cover">
-          <img src="${book.img}" alt="${book.title}" />
-        </div>
-        <div>
-          <div class="sheet-meta">
-            <span class="pill">Yazar: ${book.author}</span>
-            <span class="pill">Branş: ${book.branch}</span>
-            <span class="pill">Oturum: ${book.session}</span>
+      document.getElementById("sheet-body").innerHTML = `
+        <div class="sheet-main-grid">
+          <div class="sheet-cover">
+            <img src="${book.img}" alt="${escapeHtml(book.title)}" />
           </div>
-          <p class="sheet-desc">${book.summary}</p>
-          <ul class="sheet-highlights">
-            ${book.highlights.map(h => `<li>• ${h}</li>`).join("")}
-          </ul>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--line);">
-            <span class="price" style="font-size:1.35rem;">${book.price} TL</span>
-            <div style="display:flex; gap:10px;">
-              <button type="button" class="btn-secondary" onclick="closeInspect()">Kapat</button>
-              <button type="button" class="btn-primary" onclick="addToCart(${book.id}); closeInspect(); toggleCart(true);">Sepete Ekle</button>
+          <div>
+            <div class="sheet-stats-row">
+              <div class="sheet-stat">
+                <div class="sheet-stat-val">${book.questions}</div>
+                <div class="sheet-stat-lbl">Toplam Soru</div>
+              </div>
+              <div class="sheet-stat">
+                <div class="sheet-stat-val">★ ${book.rating} / 5.0</div>
+                <div class="sheet-stat-lbl">Ortalama Puan</div>
+              </div>
+              <div class="sheet-stat">
+                <div class="sheet-stat-val">${reviews.length}</div>
+                <div class="sheet-stat-lbl">Yorum</div>
+              </div>
             </div>
+
+            <div class="sheet-meta">
+              <span class="pill">Yazar: ${escapeHtml(book.author)}</span>
+              <span class="pill">Branş: ${escapeHtml(book.branch)}</span>
+              <span class="pill">Oturum: ${escapeHtml(book.session)}</span>
+            </div>
+
+            <p class="sheet-desc">${escapeHtml(book.summary)}</p>
+
+            <ul class="sheet-highlights">
+              ${book.highlights.map(h => `<li>• ${escapeHtml(h)}</li>`).join("")}
+            </ul>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--line);">
+              <span class="price" style="font-size:1.4rem;">${book.price} TL</span>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="btn-secondary" onclick="closeInspect()">Kapat</button>
+                <button type="button" class="btn-primary" onclick="addToCart(${book.id}); closeInspect(); toggleCart(true);">Sepete Ekle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-box">
+          <div class="reviews-head">
+            <h4 style="font-size:1.12rem;">Öğrenci Yorumları (${reviews.length})</h4>
+            <span class="pill">Puan: 5.0 ★</span>
+          </div>
+
+          <form class="review-form" onsubmit="submitBookReview(event, ${book.id})">
+            <div class="review-form-row">
+              <input type="text" id="rev-author" class="review-input" placeholder="Ad Soyad" required />
+              <select id="rev-rating" class="review-select" aria-label="Puan">
+                <option value="5.0" selected>5.0 ★ (Mükemmel)</option>
+              </select>
+            </div>
+            <textarea id="rev-text" class="review-textarea" placeholder="Kitap hakkındaki yorumunu yaz..." required></textarea>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn-primary">Yorumu Gönder</button>
+            </div>
+          </form>
+
+          <div class="reviews-list" id="sheet-reviews-list">
+            ${reviews.map(r => `
+              <div class="review-item">
+                <div class="review-top">
+                  <strong>${escapeHtml(r.author)}</strong>
+                  <span class="review-stars">5.0 ★</span>
+                </div>
+                <p class="review-text">${escapeHtml(r.text)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="related-box">
+          <h4 style="font-size:1.12rem;">Benzer Kitaplar</h4>
+          <div class="related-grid">
+            ${related.map(rel => `
+              <div class="related-card" onclick="openInspect(${rel.id})">
+                <div class="related-top">
+                  <img src="${rel.img}" alt="${escapeHtml(rel.title)}" />
+                  <div>
+                    <div class="related-title">${escapeHtml(rel.title)}</div>
+                    <div class="related-sub">${escapeHtml(rel.author)}</div>
+                  </div>
+                </div>
+                <div class="related-foot">
+                  <span>${rel.questions} Soru • ★ ${rel.rating}</span>
+                  <span>${rel.price} TL</span>
+                </div>
+              </div>
+            `).join("")}
           </div>
         </div>
       `;
 
-      document.getElementById("inspect-drawer").classList.add("open");
+      const backdrop = document.getElementById("inspect-drawer");
+      backdrop.classList.add("open");
+      backdrop.querySelector(".inspect-sheet").scrollTop = 0;
+      syncBodyScrollLock();
+    }
+
+    function submitBookReview(e, bookId) {
+      e.preventDefault();
+      const author = document.getElementById("rev-author").value.trim();
+      const text = document.getElementById("rev-text").value.trim();
+      if (!text) return;
+      saveReviewForBook(bookId, author, text);
+      openInspect(bookId);
     }
 
     function closeInspect() {
       document.getElementById("inspect-drawer").classList.remove("open");
+      syncBodyScrollLock();
     }
 
     function handleInspectBackdrop(e) {
@@ -1526,10 +1972,12 @@
     /* Popup Yönetimi */
     function openPopup() {
       document.getElementById("welcome-popup").classList.add("open");
+      syncBodyScrollLock();
     }
 
     function closePopup() {
       document.getElementById("welcome-popup").classList.remove("open");
+      syncBodyScrollLock();
     }
 
     function handlePopupBackdrop(e) {
@@ -1544,6 +1992,16 @@
         existing.qty += 1;
       } else {
         cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const target = cart.find(c => c.id === id);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
       }
       updateCartUI();
     }
@@ -1569,15 +2027,21 @@
         <div class="cart-item">
           <div>
             <div style="font-weight:600; font-size:0.92rem;">${item.title}</div>
-            <div style="color:var(--muted); font-size:0.82rem;">${item.qty} adet × ${item.price} TL</div>
+            <div style="color:var(--muted); font-size:0.82rem;">${item.qty} adet × ${item.price} TL = ${item.qty * item.price} TL</div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span style="font-size:0.82rem; font-weight:700;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
           </div>
-          <button onclick="removeFromCart(${item.id})" style="background:none; border:none; color:#dc2626; font-weight:700; cursor:pointer;">Sil</button>
+          <button type="button" onclick="removeFromCart(${item.id})" style="background:none; border:none; color:#dc2626; font-weight:700; cursor:pointer;">Sil</button>
         </div>
       `).join("");
     }
 
     function toggleCart(open) {
       document.getElementById("cart-drawer").classList.toggle("open", open);
+      syncBodyScrollLock();
     }
 
     function handleBackdropClick(e) {
