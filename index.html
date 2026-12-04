@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bariyer Yayınları | YKS Kitapları, Deneme Takvimi ve Yazar Kadrosu</title>
+  <title>Bariyer Yayınları | YKS Kitapları ve Deneme Takvimi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,6 @@
       --brand: #b91c1c;
       --brand-dark: #7f1d1d;
       --brand-soft: #fee2e2;
-      --accent: #ef4444;
       --urgent-bg: #fef2f2;
       --urgent-border: #ef4444;
       --radius: 14px;
@@ -26,19 +25,18 @@
     }
 
     body.dark {
-      --bg: #12090a;
-      --surface: #1d0e10;
-      --surface-2: #281215;
+      --bg: #0b0708;
+      --surface: #150c0e;
+      --surface-2: #201215;
       --ink: #fff5f5;
       --muted: #d4b2b6;
-      --line: #3b1c20;
+      --line: #36191d;
       --brand: #ef4444;
       --brand-dark: #dc2626;
       --brand-soft: rgba(239, 68, 68, 0.16);
-      --accent: #f87171;
       --urgent-bg: rgba(220, 38, 38, 0.16);
       --urgent-border: #ef4444;
-      --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,11 +59,11 @@
 
     /* Üst Bilgi Bandı */
     .topbar {
-      background: #140709;
+      background: #090506;
       color: #ffe4e6;
       font-size: 0.85rem;
       padding: 8px 0;
-      border-bottom: 1px solid #331418;
+      border-bottom: 1px solid #2a1216;
     }
     .topbar .container {
       display: flex;
@@ -75,7 +73,7 @@
       flex-wrap: wrap;
     }
 
-    /* Navigasyon */
+    /* Navigasyon & Scroll ile Küçülen Logo */
     header {
       position: sticky;
       top: 0;
@@ -83,31 +81,43 @@
       background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
+      transition: all 0.25s ease;
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 98px;
       gap: 14px;
+      transition: height 0.25s ease;
+    }
+    header.scrolled .nav {
+      height: 66px;
     }
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      height: 50px;
-      background: #ffffff;
-      padding: 4px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
+      height: 76px;
+      transition: height 0.25s ease;
+    }
+    header.scrolled .logo {
+      height: 46px;
     }
     .logo img {
       height: 100%;
       width: auto;
-      max-width: 210px;
+      max-width: 320px;
       object-fit: contain;
       display: block;
+      transition: max-width 0.25s ease, filter 0.25s ease;
     }
+    header.scrolled .logo img {
+      max-width: 190px;
+    }
+    body.dark .logo img {
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) contrast(1.06);
+    }
+
     .nav-links {
       display: flex;
       gap: 20px;
@@ -154,12 +164,33 @@
 
     /* Hero */
     .hero {
-      padding: 56px 0 44px;
+      padding: 48px 0 44px;
       background:
         radial-gradient(circle at 85% 15%, rgba(239, 68, 68, 0.14), transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(185, 28, 28, 0.12), transparent 45%);
       border-bottom: 1px solid var(--line);
     }
+    .hero-banner-logo {
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .hero-banner-logo img {
+      height: 78px;
+      width: auto;
+      max-width: 340px;
+      object-fit: contain;
+      display: block;
+    }
+    body.dark .hero-banner-logo img {
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4)) contrast(1.08);
+    }
+
     .hero-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -174,10 +205,10 @@
       font-size: 0.85rem;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     h1 {
-      font-size: clamp(2rem, 4vw, 3.05rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
@@ -521,62 +552,11 @@
       font-weight: 700;
     }
 
-    /* Kayıt Sayfası / Bölümü & Dosya Kayıt */
-    .register-section {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-    .register-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .form-box, .records-box {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-    .field label {
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .field input, .field select {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    .record-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.86rem;
-      margin-bottom: 10px;
-    }
-
     /* Açılış Popup */
     .popup-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 9, 10, 0.72);
+      background: rgba(11, 7, 8, 0.78);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -591,7 +571,7 @@
       border: 2px solid #dc2626;
       border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       position: relative;
     }
     .popup-close {
@@ -614,7 +594,7 @@
       border-color: #dc2626;
     }
     .popup-register-link {
-      display: inline-block;
+      display: block;
       margin-top: 14px;
       width: 100%;
       text-align: center;
@@ -633,7 +613,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(11, 7, 8, 0.65);
       display: none;
       justify-content: flex-end;
       z-index: 150;
@@ -660,11 +640,11 @@
     }
 
     footer {
-      background: #140709;
+      background: #090506;
       color: #ffe4e6;
       padding: 36px 0;
       font-size: 0.9rem;
-      border-top: 1px solid #331418;
+      border-top: 1px solid #2a1216;
     }
     .footer-inner {
       display: flex;
@@ -679,9 +659,14 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .register-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .form-row { grid-template-columns: 1fr; }
+      .nav { height: 84px; }
+      header.scrolled .nav { height: 60px; }
+      .logo { height: 62px; }
+      header.scrolled .logo { height: 42px; }
+      .hero-banner-logo img { height: 64px; }
+      body { padding-bottom: 58px; }
       .mobile-bottom-contact {
         display: flex;
         justify-content: space-between;
@@ -689,11 +674,13 @@
         gap: 10px;
         background: var(--surface);
         border-top: 2px solid var(--brand);
-        padding: 12px 16px;
-        position: sticky;
+        padding: 10px 14px;
+        position: fixed;
         bottom: 0;
+        left: 0;
+        right: 0;
         z-index: 90;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
       .mobile-bottom-contact a {
         background: var(--brand);
@@ -715,16 +702,16 @@
     </div>
   </div>
 
-  <header>
+  <header id="main-header">
     <div class="container nav">
       <a href="#" class="logo" aria-label="Bariyer Yayınları Ana Sayfa">
-        <img src="IMG-20261128-WA0040.jpg" alt="Bariyer Yayınları Logosu" />
+        <img class="brand-logo-img" src="IMG-20261128-WA0040.jpg" alt="Bariyer Yayınları Logosu" />
       </a>
       <nav class="nav-links">
         <a href="#kitaplar">Kitaplar</a>
         <a href="#yazarlarimiz">Yazarlarımız</a>
         <a href="#deneme-takvimi">Deneme Takvimi</a>
-        <a href="#kayit-sayfasi">Kayıt</a>
+        <a href="kayit.html">Kayıt</a>
         <a href="#iletisim">İletişim</a>
       </nav>
       <div class="nav-actions">
@@ -741,6 +728,9 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
+        <div class="hero-banner-logo">
+          <img class="brand-logo-img" src="IMG-20261128-WA0040.jpg" alt="Bariyer Yayınları Büyük Logo" />
+        </div>
         <span class="badge">Yeni Baskı • 2026–2027 Dönemi</span>
         <h1>Sınav Hedefine Giden Yolda Net ve Güçlü Kaynaklar</h1>
         <p>
@@ -750,7 +740,7 @@
         <div class="hero-actions">
           <a href="#kitaplar" class="btn-primary">Kitapları İncele</a>
           <a href="#deneme-takvimi" class="btn-secondary">Deneme Takvimi</a>
-          <a href="#kayit-sayfasi" class="btn-secondary">Deneme Kaydı</a>
+          <a href="kayit.html" class="btn-secondary">Kayıt Sayfası</a>
         </div>
       </div>
 
@@ -836,66 +826,6 @@
     </div>
   </section>
 
-  <section id="kayit-sayfasi" class="register-section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Deneme Sınavı Kayıt Sayfası</h2>
-          <p class="section-sub">Bilgilerini doldur ve kayıtları doğrudan bir dosyaya (.json veya .csv) kaydet.</p>
-        </div>
-      </div>
-
-      <div class="register-grid">
-        <form class="form-box" id="exam-reg-form" onsubmit="handleExamRegistration(event)">
-          <div class="field">
-            <label for="reg-exam">Deneme Dönemi</label>
-            <select id="reg-exam" required></select>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="reg-name">Ad Soyad</label>
-              <input type="text" id="reg-name" placeholder="Örn: Mehmet Fatih Kavacık" required />
-            </div>
-            <div class="field">
-              <label for="reg-phone">Telefon</label>
-              <input type="tel" id="reg-phone" placeholder="05xx xxx xx xx" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="reg-track">Alan / Oturum</label>
-              <select id="reg-track" required>
-                <option value="Sayısal (TYT-AYT)">Sayısal (TYT-AYT)</option>
-                <option value="Eşit Ağırlık (TYT-AYT)">Eşit Ağırlık (TYT-AYT)</option>
-                <option value="Sözel (TYT-AYT)">Sözel (TYT-AYT)</option>
-                <option value="Yalnızca TYT">Yalnızca TYT</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="reg-city">İl / İlçe</label>
-              <input type="text" id="reg-city" placeholder="Örn: Ankara / Keçiören" required />
-            </div>
-          </div>
-
-          <div class="hero-actions" style="margin-top: 8px;">
-            <button type="submit" class="btn-primary">Kaydı Ekle</button>
-            <button type="button" class="btn-secondary" onclick="saveRegistrationsToFile('json')">Dosyaya Kaydet (.json)</button>
-            <button type="button" class="btn-secondary" onclick="saveRegistrationsToFile('csv')">Dosyaya Kaydet (.csv)</button>
-          </div>
-          <p id="file-status" style="margin-top:10px; font-size:0.84rem; color:var(--muted);"></p>
-        </form>
-
-        <div class="records-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3>Kayıt Listesi (<span id="reg-count">0</span>)</h3>
-            <button type="button" class="theme-btn" onclick="clearRegistrations()">Listeyi Temizle</button>
-          </div>
-          <div id="records-list"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer id="iletisim">
     <div class="container footer-inner">
       <div>
@@ -926,9 +856,9 @@
 
       <div class="countdown-box" id="popup-countdown"></div>
 
-      <button type="button" class="popup-register-link" onclick="openRegistrationFromPopup()">
+      <a class="popup-register-link" href="kayit.html?deneme=1.%20Deneme%20S%C4%B1nav%C4%B1%20(25%E2%80%9328%20Aral%C4%B1k%202026)">
         Kayıt için tıklayınız
-      </button>
+      </a>
     </div>
   </div>
 
@@ -990,6 +920,7 @@
       {
         id: "deneme-1",
         title: "1. Deneme Sınavı (Sonraki Deneme)",
+        paramValue: "1. Deneme Sınavı (25–28 Aralık 2026)",
         dateLabel: "25–28 Aralık 2026",
         deadlineLabel: "20 Aralık 2026",
         startIso: "2026-12-25T09:00:00+03:00",
@@ -998,6 +929,7 @@
       {
         id: "deneme-2",
         title: "2. Deneme Sınavı",
+        paramValue: "2. Deneme Sınavı (12–15 Mart 2027)",
         dateLabel: "12–15 Mart 2027",
         deadlineLabel: "7 Mart 2027",
         startIso: "2027-03-12T09:00:00+03:00",
@@ -1006,6 +938,7 @@
       {
         id: "deneme-3",
         title: "3. Deneme Sınavı",
+        paramValue: "3. Deneme Sınavı (18–21 Mayıs 2027)",
         dateLabel: "18–21 Mayıs 2027",
         deadlineLabel: "13 Mayıs 2027",
         startIso: "2027-05-18T09:00:00+03:00",
@@ -1017,14 +950,15 @@
     let activeSession = "ALL";
     let searchQuery = "";
     let cart = [];
-    let registrations = JSON.parse(localStorage.getItem("bariyer_exam_registrations") || "[]");
-    let fileHandleRef = null;
 
-    /* Karanlık Mod */
+    /* Sistem Temasına Göre Başlangıç */
     function initTheme() {
       const saved = localStorage.getItem("bariyer_theme");
-      if (saved === "dark") {
-        document.body.classList.add("dark");
+      if (saved === "dark" || saved === "light") {
+        document.body.classList.toggle("dark", saved === "dark");
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.body.classList.toggle("dark", prefersDark);
       }
       updateThemeBtn();
     }
@@ -1041,6 +975,45 @@
       const btn = document.getElementById("theme-toggle");
       if (btn) btn.textContent = isDark ? "☀️ Açık" : "🌙 Karanlık";
     }
+
+    /* Logonun Beyaz Arka Planını Kaldırma */
+    function cleanLogoBackgrounds() {
+      const imgs = document.querySelectorAll(".brand-logo-img");
+      const srcImg = new Image();
+      srcImg.crossOrigin = "anonymous";
+      srcImg.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = srcImg.naturalWidth;
+          canvas.height = srcImg.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(srcImg, 0, 0);
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            if (r > 236 && g > 236 && b > 236) {
+              d[i + 3] = 0;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          const transparentUrl = canvas.toDataURL("image/png");
+          imgs.forEach(el => { el.src = transparentUrl; });
+        } catch (e) {
+          // Yerel file:// protokolünde canvas kısıtı olursa dokunulmaz
+        }
+      };
+      srcImg.src = "IMG-20261128-WA0040.jpg";
+    }
+
+    /* Scroll ile Header Küçültme */
+    window.addEventListener("scroll", () => {
+      const header = document.getElementById("main-header");
+      if (header) {
+        header.classList.toggle("scrolled", window.scrollY > 40);
+      }
+    });
 
     /* Filtreleme */
     function setSession(session) {
@@ -1134,14 +1107,15 @@
     function calcCountdown(targetIso) {
       const diff = new Date(targetIso).getTime() - Date.now();
       if (diff <= 0) {
-        return { days: 0, hours: 0, minutes: 0, seconds: 0, started: true };
+        return { days: 0, hours: 0, minutes: 0, seconds: 0 };
       }
       const totalSec = Math.floor(diff / 1000);
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const minutes = Math.floor((totalSec % 3600) / 60);
-      const seconds = totalSec % 60;
-      return { days, hours, minutes, seconds, started: false };
+      return {
+        days: Math.floor(totalSec / 86400),
+        hours: Math.floor((totalSec % 86400) / 3600),
+        minutes: Math.floor((totalSec % 3600) / 60),
+        seconds: totalSec % 60
+      };
     }
 
     function countdownMarkup(cd) {
@@ -1157,6 +1131,7 @@
       const grid = document.getElementById("exams-grid");
       grid.innerHTML = exams.map(ex => {
         const cd = calcCountdown(ex.startIso);
+        const targetHref = `kayit.html?deneme=${encodeURIComponent(ex.paramValue)}`;
         return `
           <article class="exam-card ${ex.urgent ? "urgent" : ""}">
             <div>
@@ -1166,13 +1141,13 @@
                 <span>📅 Sınav Tarihi: <strong>${ex.dateLabel}</strong></span>
                 <span class="deadline-red">⏰ Son Başvuru: ${ex.deadlineLabel} (5 gün önce)</span>
               </div>
-              <div class="countdown-box" id="cd-${ex.id}">
+              <div class="countdown-box">
                 ${countdownMarkup(cd)}
               </div>
             </div>
-            <button type="button" class="btn-primary" style="width:100%;" onclick="selectExamAndScroll('${ex.id}')">
+            <a class="btn-primary" style="width:100%;" href="${targetHref}">
               Bu Denemeye Kayıt Ol
-            </button>
+            </a>
           </article>
         `;
       }).join("");
@@ -1181,23 +1156,6 @@
       if (popupCd) {
         popupCd.innerHTML = countdownMarkup(calcCountdown(exams[0].startIso));
       }
-    }
-
-    function populateExamSelect() {
-      const sel = document.getElementById("reg-exam");
-      sel.innerHTML = exams.map(ex => `
-        <option value="${ex.title} (${ex.dateLabel})">
-          ${ex.title} — ${ex.dateLabel} (Son Başvuru: ${ex.deadlineLabel})
-        </option>
-      `).join("");
-    }
-
-    function selectExamAndScroll(examId) {
-      const ex = exams.find(e => e.id === examId);
-      if (ex) {
-        document.getElementById("reg-exam").value = `${ex.title} (${ex.dateLabel})`;
-      }
-      document.getElementById("kayit-sayfasi").scrollIntoView({ behavior: "smooth" });
     }
 
     /* Popup Yönetimi */
@@ -1211,129 +1169,6 @@
 
     function handlePopupBackdrop(e) {
       if (e.target.id === "welcome-popup") closePopup();
-    }
-
-    function openRegistrationFromPopup() {
-      closePopup();
-      selectExamAndScroll("deneme-1");
-    }
-
-    /* Kayıt & Dosyaya Yazma */
-    function renderRegistrations() {
-      const list = document.getElementById("records-list");
-      const countEl = document.getElementById("reg-count");
-      countEl.textContent = registrations.length;
-
-      if (registrations.length === 0) {
-        list.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Henüz kayıt eklenmedi.</p>`;
-        return;
-      }
-
-      list.innerHTML = registrations.map((r, idx) => `
-        <div class="record-item">
-          <strong>#${idx + 1} — ${r.name}</strong> (${r.track})<br/>
-          <span style="color:var(--muted);">${r.exam} • ${r.phone} • ${r.city}</span>
-        </div>
-      `).join("");
-    }
-
-    async function handleExamRegistration(e) {
-      e.preventDefault();
-      const entry = {
-        id: Date.now(),
-        createdAt: new Date().toISOString(),
-        exam: document.getElementById("reg-exam").value,
-        name: document.getElementById("reg-name").value.trim(),
-        phone: document.getElementById("reg-phone").value.trim(),
-        track: document.getElementById("reg-track").value,
-        city: document.getElementById("reg-city").value.trim()
-      };
-
-      registrations.push(entry);
-      localStorage.setItem("bariyer_exam_registrations", JSON.stringify(registrations));
-      renderRegistrations();
-      e.target.reset();
-      populateExamSelect();
-
-      if (fileHandleRef) {
-        await writeToExistingHandle();
-      } else {
-        document.getElementById("file-status").textContent =
-          "Kayıt eklendi. Bilgisayarda dosyaya doğrudan yazmak veya indirmek için 'Dosyaya Kaydet' butonunu kullanabilirsin.";
-      }
-    }
-
-    function buildFileContent(format) {
-      if (format === "csv") {
-        const header = "ID,TarihSaat,Deneme,AdSoyad,Telefon,Alan,IlIlce";
-        const rows = registrations.map(r =>
-          [r.id, r.createdAt, r.exam, r.name, r.phone, r.track, r.city]
-            .map(v => `"${String(v).replace(/"/g, '""')}"`)
-            .join(",")
-        );
-        return [header, ...rows].join("\n");
-      }
-      return JSON.stringify(registrations, null, 2);
-    }
-
-    async function writeToExistingHandle() {
-      try {
-        const writable = await fileHandleRef.createWritable();
-        await writable.write(JSON.stringify(registrations, null, 2));
-        await writable.close();
-        document.getElementById("file-status").textContent =
-          `Kayıt doğrudan "${fileHandleRef.name}" dosyasına yazıldı.`;
-      } catch (err) {
-        document.getElementById("file-status").textContent =
-          "Dosyaya otomatik yazma izni yenilenmedi; 'Dosyaya Kaydet' ile yeniden seçebilirsin.";
-      }
-    }
-
-    async function saveRegistrationsToFile(format) {
-      if (registrations.length === 0) {
-        alert("Dosyaya kaydedilecek en az bir kayıt eklemelisin.");
-        return;
-      }
-      const filename = format === "csv" ? "bariyer-deneme-kayitlari.csv" : "bariyer-deneme-kayitlari.json";
-      const content = buildFileContent(format);
-
-      if (format === "json" && "showSaveFilePicker" in window) {
-        try {
-          const handle = await window.showSaveFilePicker({
-            suggestedName: filename,
-            types: [{ description: "JSON Dosyası", accept: { "application/json": [".json"] } }]
-          });
-          fileHandleRef = handle;
-          const writable = await handle.createWritable();
-          await writable.write(content);
-          await writable.close();
-          document.getElementById("file-status").textContent =
-            `"${handle.name}" dosyası kaydedildi (bundan sonraki yeni kayıtlar da bu dosyaya yazılacak).`;
-          return;
-        } catch (err) {
-          if (err.name === "AbortError") return;
-        }
-      }
-
-      const blob = new Blob([content], {
-        type: format === "csv" ? "text/csv;charset=utf-8;" : "application/json;charset=utf-8;"
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      document.getElementById("file-status").textContent = `"${filename}" dosyası indirildi/kaydedildi.`;
-    }
-
-    function clearRegistrations() {
-      registrations = [];
-      localStorage.removeItem("bariyer_exam_registrations");
-      renderRegistrations();
-      document.getElementById("file-status").textContent = "Kayıt listesi temizlendi.";
     }
 
     /* Sepet */
@@ -1393,13 +1228,11 @@
       alert(`Sipariş taslağı hazırlandı:\n\n${summary}\n\nToplam: ${cart.reduce((s, i) => s + i.price * i.qty, 0)} TL`);
     }
 
-    /* Başlat */
     initTheme();
+    cleanLogoBackgrounds();
     renderFilters();
     renderBooks();
     renderAuthors();
-    populateExamSelect();
-    renderRegistrations();
     updateCartUI();
     renderExams();
     setInterval(renderExams, 1000);
