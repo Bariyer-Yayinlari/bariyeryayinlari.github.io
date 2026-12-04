@@ -421,22 +421,150 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
     .price { font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+    .card-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .inspect-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .inspect-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
     .add-btn {
       background: var(--brand-soft);
       color: var(--brand);
       border: none;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: 0.2s;
     }
     .add-btn:hover { background: var(--brand); color: #fff; }
+
+    /* Aşağıdan Açılan Kitap İnceleme Çekmecesi (Bottom Sheet) */
+    .inspect-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 7, 8, 0.68);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 180;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .inspect-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .inspect-sheet {
+      width: min(920px, 100%);
+      max-height: 86vh;
+      background: var(--surface);
+      border-top: 2px solid var(--brand);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 24px 28px;
+      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.45);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .inspect-backdrop.open .inspect-sheet {
+      transform: translateY(0);
+    }
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--line);
+      margin: 0 auto 14px;
+    }
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .sheet-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .sheet-close:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .sheet-body {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sheet-cover {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .sheet-cover img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .sheet-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sheet-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .sheet-highlights {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .sheet-highlights li {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
 
     /* Yazarlarımız Bölümü */
     .authors-section {
@@ -659,7 +787,8 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid, .sheet-body { grid-template-columns: 1fr; }
+      .sheet-cover { max-width: 220px; margin: 0 auto; }
       .nav-links { display: none; }
       .nav { height: 84px; }
       header.scrolled .nav { height: 60px; }
@@ -773,7 +902,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">Kitaplarımız</h2>
-          <p class="section-sub">Oturum, branş veya yazar/kitap adına göre filtreleyip sepete ekleyebilirsin.</p>
+          <p class="section-sub">Oturum, branş veya yazar/kitap adına göre filtreleyip inceleyebilir veya sepete ekleyebilirsin.</p>
         </div>
       </div>
 
@@ -844,6 +973,21 @@
     <a href="mailto:iletisim@bariyeryayinlari.com">Mail Gönder</a>
   </div>
 
+  <!-- Aşağıdan Açılan Kitap İnceleme Çekmecesi -->
+  <div class="inspect-backdrop" id="inspect-drawer" onclick="handleInspectBackdrop(event)">
+    <div class="inspect-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <span class="badge" id="sheet-badge" style="margin-bottom:4px;"></span>
+          <h3 id="sheet-title" style="font-size:1.3rem;"></h3>
+        </div>
+        <button type="button" class="sheet-close" onclick="closeInspect()" aria-label="İncelemeyi Kapat">✕</button>
+      </div>
+      <div class="sheet-body" id="sheet-content"></div>
+    </div>
+  </div>
+
   <!-- Açılış Popup (Denemeye Kalan Gün) -->
   <div class="popup-backdrop" id="welcome-popup" onclick="handlePopupBackdrop(event)">
     <div class="popup-card">
@@ -896,24 +1040,204 @@
     ];
 
     const books = [
-      { id: 1, title: "TYT Tarih Soru Bankası", branch: "Tarih", session: "TYT", author: "Emirhan Demirtaş", price: 275, img: "IMG-20261204-WA0023.jpg" },
-      { id: 2, title: "AYT Fizik Soru Bankası", branch: "Fizik", session: "AYT", author: "Ömer Dönmez", price: 310, img: "IMG-20261204-WA0024.jpg" },
-      { id: 3, title: "TYT Matematik Soru Bankası", branch: "Matematik", session: "TYT", author: "Mehmet Fatih Kavacık", price: 340, img: "IMG-20261204-WA0025.jpg" },
-      { id: 4, title: "AYT Biyoloji Soru Bankası", branch: "Biyoloji", session: "AYT", author: "Ömer Dönmez, Yunus Emre Çiftçi", price: 300, img: "IMG-20261204-WA0026.jpg" },
-      { id: 5, title: "AYT Edebiyat Soru Bankası", branch: "Edebiyat", session: "AYT", author: "Mehmet Akif Atasoy, Yunus Emre Çelik", price: 295, img: "IMG-20261204-WA0028.jpg" },
-      { id: 6, title: "AYT Kimya Soru Bankası", branch: "Kimya", session: "AYT", author: "Yunus Emre Çiftçi", price: 295, img: "IMG-20261204-WA0027.jpg" },
-      { id: 7, title: "TYT - AYT Din Kültürü ve Ahlak Bilgisi Soru Bankası", branch: "Din Kültürü ve Ahlak Bilgisi", session: "TYT-AYT", author: "Yusuf Emre Ceyhan", price: 210, img: "IMG-20261204-WA0029.jpg" },
-      { id: 8, title: "TYT - AYT Felsefe ve Grubu Soru Bankası", branch: "Felsefe ve Grubu", session: "TYT-AYT", author: "Yusuf Emre Ceyhan", price: 240, img: "IMG-20261204-WA0030.jpg" },
-      { id: 9, title: "TYT Coğrafya Soru Bankası", branch: "Coğrafya", session: "TYT", author: "Mert Çelik", price: 260, img: "IMG-20261204-WA0031.jpg" },
-      { id: 10, title: "TYT Türkçe Soru Bankası", branch: "Türkçe", session: "TYT", author: "Mehmet Akif Atasoy", price: 290, img: "IMG-20261204-WA0032.jpg" },
-      { id: 11, title: "TYT Fizik Soru Bankası", branch: "Fizik", session: "TYT", author: "Muhammed Furkan Maviş", price: 305, img: "IMG-20261204-WA0033.jpg" },
-      { id: 12, title: "AYT Matematik Soru Bankası", branch: "Matematik", session: "AYT", author: "Mehmet Fatih Kavacık", price: 350, img: "IMG-20261204-WA0034.jpg" },
-      { id: 13, title: "TYT Kimya Soru Bankası", branch: "Kimya", session: "TYT", author: "Yunus Emre Çiftçi", price: 290, img: "IMG-20261204-WA0035.jpg" },
-      { id: 14, title: "TYT Biyoloji Soru Bankası", branch: "Biyoloji", session: "TYT", author: "Ömer Dönmez", price: 290, img: "IMG-20261204-WA0036.jpg" },
-      { id: 15, title: "TYT Tarih Soru Bankası", branch: "Tarih", session: "TYT", author: "Emirhan Demirtaş", price: 275, img: "IMG-20261204-WA0037.jpg" },
-      { id: 16, title: "TYT-AYT Geometri Soru Bankası", branch: "Geometri", session: "TYT-AYT", author: "Mehmet Fatih Kavacık, Muhammed Furkan Maviş", price: 330, img: "IMG-20261204-WA0038.jpg" },
-      { id: 17, title: "TYT Paragraf Soru Bankası", branch: "Paragraf", session: "TYT", author: "Mehmet Akif Atasoy, Yunus Emre Çelik", price: 265, img: "IMG-20261204-WA0039.jpg" },
-      { id: 18, title: "AYT Coğrafya Soru Bankası", branch: "Coğrafya", session: "AYT", author: "Mert Çelik", price: 265, img: "WA_1796403741901.jpg" }
+      {
+        id: 1,
+        title: "TYT Tarih Soru Bankası",
+        branch: "Tarih",
+        session: "TYT",
+        author: "Emirhan Demirtaş",
+        price: 275,
+        img: "IMG-20261204-WA0023.jpg",
+        summary: "TYT Tarih müfredatına uyumlu, kronolojik ve yorum-bilgi dengesi kurulmuş özgün sorular içerir.",
+        highlights: ["ÖSYM tarzına %100 uyumlu soru kademeleri", "Kavram hatırlatıcı kısa notlar", "Tamamı video çözümlü sorular"]
+      },
+      {
+        id: 2,
+        title: "AYT Fizik Soru Bankası",
+        branch: "Fizik",
+        session: "AYT",
+        author: "Ömer Dönmez",
+        price: 310,
+        img: "IMG-20261204-WA0024.jpg",
+        summary: "AYT Fizik konularında formül mantığını ve çok adımlı muhakemeyi güçlendiren kapsamlı soru bankası.",
+        highlights: ["Kazanım pekiştirmeden yeni nesil sorulara geçiş", "Grafik, deney ve sistem yorum soruları", "Adım adım video çözüm desteği"]
+      },
+      {
+        id: 3,
+        title: "TYT Matematik Soru Bankası",
+        branch: "Matematik",
+        session: "TYT",
+        author: "Mehmet Fatih Kavacık",
+        price: 340,
+        img: "IMG-20261204-WA0025.jpg",
+        summary: "Temel kavramlardan problemlere kadar hız, dikkat ve analitik düşünmeyi geliştiren TYT Matematik kaynağı.",
+        highlights: ["Süre kazandırıcı pratik yaklaşımlar", "Orta ve ileri düzey ÖSYM tarzı sorular", "Detaylı video çözüm arşivi"]
+      },
+      {
+        id: 4,
+        title: "AYT Biyoloji Soru Bankası",
+        branch: "Biyoloji",
+        session: "AYT",
+        author: "Ömer Dönmez, Yunus Emre Çiftçi",
+        price: 300,
+        img: "IMG-20261204-WA0026.jpg",
+        summary: "Sistemler, genden proteine ve ekoloji konularını ince ayrıntı ve şekil yorumlarıyla ele alan soru bankası.",
+        highlights: ["Şema ve süreç odaklı seçici sorular", "Çeldirici analizine yönelik kurgular", "Video çözümlü testler"]
+      },
+      {
+        id: 5,
+        title: "AYT Edebiyat Soru Bankası",
+        branch: "Edebiyat",
+        session: "AYT",
+        author: "Mehmet Akif Atasoy, Yunus Emre Çelik",
+        price: 295,
+        img: "IMG-20261204-WA0028.jpg",
+        summary: "Edebi akımlar, sanatçılar, eser-özellik eşleştirmeleri ve şiir/nesir analizlerini kapsayan AYT kaynağı.",
+        highlights: ["Dönem ve sanatçı karşılaştırma soruları", "Eser-özellik odaklı tekrar testleri", "Video çözüm desteği"]
+      },
+      {
+        id: 6,
+        title: "AYT Kimya Soru Bankası",
+        branch: "Kimya",
+        session: "AYT",
+        author: "Yunus Emre Çiftçi",
+        price: 295,
+        img: "IMG-20261204-WA0027.jpg",
+        summary: "Modern atom teorisinden organik kimyaya kadar hesaplama ve kavramsal soruları bir arada sunar.",
+        highlights: ["Denge, hız, elektrokimya ve organik üniteleri", "İşlem hatasını azaltan aşamalı testler", "Video çözümlü soru havuzu"]
+      },
+      {
+        id: 7,
+        title: "TYT - AYT Din Kültürü ve Ahlak Bilgisi Soru Bankası",
+        branch: "Din Kültürü ve Ahlak Bilgisi",
+        session: "TYT-AYT",
+        author: "Yusuf Emre Ceyhan",
+        price: 210,
+        img: "IMG-20261204-WA0029.jpg",
+        summary: "Hem TYT hem AYT kapsamındaki kavramları, ayet/hadis yorumlarını ve ahlaki ilkeleri kapsar.",
+        highlights: ["Metin ve kavram yorumuna dayalı sorular", "Ortak ve AYT'ye özgü başlık ayrımı", "Video çözümlü"]
+      },
+      {
+        id: 8,
+        title: "TYT - AYT Felsefe ve Grubu Soru Bankası",
+        branch: "Felsefe ve Grubu",
+        session: "TYT-AYT",
+        author: "Yusuf Emre Ceyhan",
+        price: 240,
+        img: "IMG-20261204-WA0030.jpg",
+        summary: "Felsefe, Psikoloji, Sosyoloji ve Mantık başlıklarını kavram netliğiyle pekiştiren kaynak.",
+        highlights: ["Filozof görüşleri ve akım ayrımları", "Mantık ve sosyal bilimler uygulama soruları", "Video çözümlü"]
+      },
+      {
+        id: 9,
+        title: "TYT Coğrafya Soru Bankası",
+        branch: "Coğrafya",
+        session: "TYT",
+        author: "Mert Çelik",
+        price: 260,
+        img: "IMG-20261204-WA0031.jpg",
+        summary: "Harita okuma, iklim-yer şekilleri ve doğal afetler konularında görsel yorum becerisi kazandıran kitap.",
+        highlights: ["Harita ve grafik yorum odaklı sorular", "Türkiye ve dünya coğrafyası denge testleri", "Video çözümlü"]
+      },
+      {
+        id: 10,
+        title: "TYT Türkçe Soru Bankası",
+        branch: "Türkçe",
+        session: "TYT",
+        author: "Mehmet Akif Atasoy",
+        price: 290,
+        img: "IMG-20261204-WA0032.jpg",
+        summary: "Dil bilgisi kuralları ve anlam bilgisini sınav süresini verimli kullanmaya odaklanarak işleyen soru bankası.",
+        highlights: ["Yazım-noktalama ve cümle ögeleri testleri", "Anlam bilgisi ve mantık muhakeme soruları", "Video çözümlü"]
+      },
+      {
+        id: 11,
+        title: "TYT Fizik Soru Bankası",
+        branch: "Fizik",
+        session: "TYT",
+        author: "Muhammed Furkan Maviş",
+        price: 305,
+        img: "IMG-20261204-WA0033.jpg",
+        summary: "Günlük hayattan fizik örnekleriyle temel kavramları sağlamlaştıran TYT Fizik soru bankası.",
+        highlights: ["Optik, elektrik, basınç ve hareket testleri", "Kavram yanılgılarını gideren sorular", "Video çözümlü"]
+      },
+      {
+        id: 12,
+        title: "AYT Matematik Soru Bankası",
+        branch: "Matematik",
+        session: "AYT",
+        author: "Mehmet Fatih Kavacık",
+        price: 350,
+        img: "IMG-20261204-WA0034.jpg",
+        summary: "Fonksiyon, trigonometri, dizi, logaritma, limit, türev ve integral konularında derinleşen kaynak.",
+        highlights: ["İspat ve yorum ağırlıklı ÖSYM tarzı sorular", "Kademeli zorluk sıralaması", "Video çözümlü"]
+      },
+      {
+        id: 13,
+        title: "TYT Kimya Soru Bankası",
+        branch: "Kimya",
+        session: "TYT",
+        author: "Yunus Emre Çiftçi",
+        price: 290,
+        img: "IMG-20261204-WA0035.jpg",
+        summary: "Kimya bilimi, atom, periyodik sistem, kimyasal türler ve mol kavramını sistematik biçimde pekiştirir.",
+        highlights: ["Temel kimya kanunları ve tepkimeler", "Sınavda sık çıkan kavram testleri", "Video çözümlü"]
+      },
+      {
+        id: 14,
+        title: "TYT Biyoloji Soru Bankası",
+        branch: "Biyoloji",
+        session: "TYT",
+        author: "Ömer Dönmez",
+        price: 290,
+        img: "IMG-20261204-WA0036.jpg",
+        summary: "Canlıların temel bileşenleri, hücre, kalıtım ve ekosistem konularına odaklanan TYT Biyoloji kaynağı.",
+        highlights: ["Kalıtım ve bölünme süreçleri soru setleri", "Dikkat gerektiren öncüllü sorular", "Video çözümlü"]
+      },
+      {
+        id: 15,
+        title: "TYT Tarih Soru Bankası",
+        branch: "Tarih",
+        session: "TYT",
+        author: "Emirhan Demirtaş",
+        price: 275,
+        img: "IMG-20261204-WA0037.jpg",
+        summary: "Tarih bilimine girişten çağdaş gelişmelere kadar sebep-sonuç ilişkisi kuran alternatif baskı soru bankası.",
+        highlights: ["Neden-sonuç ve yorum odaklı testler", "İnkılap tarihi pekiştirme soruları", "Video çözümlü"]
+      },
+      {
+        id: 16,
+        title: "TYT-AYT Geometri Soru Bankası",
+        branch: "Geometri",
+        session: "TYT-AYT",
+        author: "Mehmet Fatih Kavacık, Muhammed Furkan Maviş",
+        price: 330,
+        img: "IMG-20261204-WA0038.jpg",
+        summary: "Üçgenler, çokgenler, çember, katı cisimler ve analitik geometriyi tek çizgide buluşturan kitap.",
+        highlights: ["Katlama, kesme ve şekil çizdirmeli sorular", "TYT ve AYT geometri kazanımlarının tamamı", "Video çözümlü"]
+      },
+      {
+        id: 17,
+        title: "TYT Paragraf Soru Bankası",
+        branch: "Paragraf",
+        session: "TYT",
+        author: "Mehmet Akif Atasoy, Yunus Emre Çelik",
+        price: 265,
+        img: "IMG-20261204-WA0039.jpg",
+        summary: "Okuma hızını ve ana düşünce/yardımcı düşünce yakalama becerisini artıran paragraf bankası.",
+        highlights: ["Farklı metin türleri ve uzunluklar", "Zaman yönetimi odaklı test düzeni", "Video çözümlü"]
+      },
+      {
+        id: 18,
+        title: "AYT Coğrafya Soru Bankası",
+        branch: "Coğrafya",
+        session: "AYT",
+        author: "Mert Çelik",
+        price: 265,
+        img: "WA_1796403741901.jpg",
+        summary: "Biyoçeşitlilik, küresel ortamlar, bölge türleri ve Türkiye'nin ekonomik coğrafyasını kapsayan AYT kitabı.",
+        highlights: ["Beşeri ve ekonomik coğrafya analizleri", "Yeni müfredat uyumlu soru kalıpları", "Video çözümlü"]
+      }
     ];
 
     const exams = [
@@ -990,19 +1314,15 @@
           ctx.drawImage(srcImg, 0, 0);
           const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const d = imgData.data;
-
           for (let i = 0; i < d.length; i += 4) {
-            const r = d[i], g = d[i + 1], b = d[i + 2];
-            if (r > 236 && g > 236 && b > 236) {
+            if (d[i] > 236 && d[i + 1] > 236 && d[i + 2] > 236) {
               d[i + 3] = 0;
             }
           }
           ctx.putImageData(imgData, 0, 0);
           const transparentUrl = canvas.toDataURL("image/png");
           imgs.forEach(el => { el.src = transparentUrl; });
-        } catch (e) {
-          // Yerel file:// protokolünde canvas kısıtı olursa dokunulmaz
-        }
+        } catch (e) {}
       };
       srcImg.src = "IMG-20261128-WA0040.jpg";
     }
@@ -1080,11 +1400,56 @@
             <p class="book-author">Yazar: ${book.author}</p>
             <div class="book-footer">
               <span class="price">${book.price} TL</span>
-              <button class="add-btn" onclick="addToCart(${book.id})">+ Sepete Ekle</button>
+              <div class="card-btns">
+                <button class="inspect-btn" onclick="openInspect(${book.id})">İncele</button>
+                <button class="add-btn" onclick="addToCart(${book.id})">+ Sepet</button>
+              </div>
             </div>
           </div>
         </article>
       `).join("");
+    }
+
+    /* Aşağıdan Açılan Kitap İnceleme Çekmecesi */
+    function openInspect(id) {
+      const book = books.find(b => b.id === id);
+      if (!book) return;
+
+      document.getElementById("sheet-badge").textContent = `${book.session} • ${book.branch}`;
+      document.getElementById("sheet-title").textContent = book.title;
+      document.getElementById("sheet-content").innerHTML = `
+        <div class="sheet-cover">
+          <img src="${book.img}" alt="${book.title}" />
+        </div>
+        <div>
+          <div class="sheet-meta">
+            <span class="pill">Yazar: ${book.author}</span>
+            <span class="pill">Branş: ${book.branch}</span>
+            <span class="pill">Oturum: ${book.session}</span>
+          </div>
+          <p class="sheet-desc">${book.summary}</p>
+          <ul class="sheet-highlights">
+            ${book.highlights.map(h => `<li>• ${h}</li>`).join("")}
+          </ul>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--line);">
+            <span class="price" style="font-size:1.35rem;">${book.price} TL</span>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn-secondary" onclick="closeInspect()">Kapat</button>
+              <button type="button" class="btn-primary" onclick="addToCart(${book.id}); closeInspect(); toggleCart(true);">Sepete Ekle</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("inspect-drawer").classList.add("open");
+    }
+
+    function closeInspect() {
+      document.getElementById("inspect-drawer").classList.remove("open");
+    }
+
+    function handleInspectBackdrop(e) {
+      if (e.target.id === "inspect-drawer") closeInspect();
     }
 
     function renderAuthors() {
