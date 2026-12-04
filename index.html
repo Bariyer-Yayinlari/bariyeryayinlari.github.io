@@ -21,6 +21,9 @@
       --brand-soft: #fee2e2;
       --urgent-bg: #fef2f2;
       --urgent-border: #ef4444;
+      --scroll-track: #f8e3e5;
+      --scroll-thumb: #b91c1c;
+      --scroll-thumb-hover: #7f1d1d;
       --radius: 14px;
       --shadow: 0 12px 30px -12px rgba(127, 29, 29, 0.14);
     }
@@ -37,10 +40,39 @@
       --brand-soft: rgba(239, 68, 68, 0.16);
       --urgent-bg: rgba(220, 38, 38, 0.16);
       --urgent-border: #ef4444;
+      --scroll-track: #160b0d;
+      --scroll-thumb: #b91c1c;
+      --scroll-thumb-hover: #ef4444;
       --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+      border: 2px solid var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -509,6 +541,19 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--surface-2);
+    }
+    .inspect-sheet::-webkit-scrollbar {
+      width: 8px;
+    }
+    .inspect-sheet::-webkit-scrollbar-track {
+      background: var(--surface-2);
+      border-radius: 999px;
+    }
+    .inspect-sheet::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
     }
     .inspect-backdrop.open .inspect-sheet {
       transform: translateY(0);
@@ -634,14 +679,45 @@
       padding: 14px;
       margin-bottom: 16px;
       display: grid;
+      gap: 12px;
+    }
+    .star-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
     }
-    .review-form-row {
-      display: grid;
-      grid-template-columns: 1fr 160px;
-      gap: 10px;
+    .star-picker-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
     }
-    .review-input, .review-textarea, .review-select {
+    .star-picker {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .star-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .star-btn.active {
+      color: #f59e0b;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: color-mix(in srgb, #f59e0b 12%, var(--surface));
+    }
+    .star-btn:hover {
+      transform: scale(1.1);
+    }
+    .review-textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -649,11 +725,13 @@
       background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .review-textarea {
-      min-height: 76px;
+      font-size: 0.92rem;
+      min-height: 78px;
       resize: vertical;
+    }
+    .review-textarea:focus {
+      outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      border-color: var(--brand);
     }
     .reviews-list {
       display: grid;
@@ -665,18 +743,11 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.88rem;
-    }
     .review-stars {
       color: #f59e0b;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
     }
     .review-text {
       font-size: 0.92rem;
@@ -951,10 +1022,23 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       margin: 14px 0;
-      padding-right: 4px;
+      padding-right: 6px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--surface-2);
+    }
+    .drawer-items::-webkit-scrollbar {
+      width: 7px;
+    }
+    .drawer-items::-webkit-scrollbar-track {
+      background: var(--surface-2);
+      border-radius: 999px;
+    }
+    .drawer-items::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
     }
     .drawer-bottom {
       flex-shrink: 0;
@@ -1010,7 +1094,6 @@
 
     @media (max-width: 860px) {
       .hero-grid, .sheet-main-grid { grid-template-columns: 1fr; }
-      .review-form-row { grid-template-columns: 1fr; }
       .sheet-cover { max-width: 190px; margin: 0 auto; }
       .inspect-sheet {
         width: 100%;
@@ -1507,26 +1590,26 @@
     /* Varsayılan yorumlar: Emirhan Demirtaş kitaplarında diğerlerinden daha fazla yorum var */
     const initialReviews = {
       1: [
-        { author: "Kaan Y.", text: "Emirhan hocanın kronoloji ve yorum kurgusu netlerimi ciddi artırdı." },
-        { author: "Selin A.", text: "ÖSYM'nin çeldirici mantığına çok yakın sorular var, tekrar için birebir." },
-        { author: "Burak T.", text: "Kısa hatırlatma notları sayesinde unuttuğum konuları hızlıca toparladım." },
-        { author: "Ece K.", text: "Soru sıralaması kolaydan zora çok dengeli ilerlemiş." }
+        { stars: 5, text: "Kronoloji ve yorum kurgusu netleri ciddi artırıyor." },
+        { stars: 5, text: "ÖSYM'nin çeldirici mantığına çok yakın sorular var, tekrar için birebir." },
+        { stars: 5, text: "Kısa hatırlatma notları sayesinde unutulan konuları hızlıca toparlıyor." },
+        { stars: 5, text: "Soru sıralaması kolaydan zora çok dengeli ilerlemiş." }
       ],
       15: [
-        { author: "Mertcan D.", text: "İnkılap ve çağdaş tarih testleri tam sınav ayarında, kesinlikle öneririm." },
-        { author: "Zeynep Ö.", text: "Sebep-sonuç ilişkisi kurduran sorular ezber yapmadan öğrenmeyi sağlıyor." },
-        { author: "Arda N.", text: "Çözümleri akıcı ve anlaşılır, vakit kaybettirmiyor." },
-        { author: "İrem S.", text: "Tarih adına çözdüğüm en düzenli soru bankalarından biri." }
+        { stars: 5, text: "İnkılap ve çağdaş tarih testleri tam sınav ayarında." },
+        { stars: 5, text: "Sebep-sonuç ilişkisi kurduran sorular ezber yapmadan öğrenmeyi sağlıyor." },
+        { stars: 5, text: "Çözümleri akıcı ve anlaşılır, vakit kaybettirmiyor." },
+        { stars: 5, text: "Tarih adına en düzenli soru bankalarından biri." }
       ]
     };
 
     const fallbackReviewPool = [
-      { author: "Deniz B.", text: "Soru kalitesi ve kademeli zorluk yapısı gayet başarılı." },
-      { author: "Eren G.", text: "Konuyu bitirdikten sonra eksikleri görmek için çok iyi kaynak." }
+      { stars: 5, text: "Soru kalitesi ve kademeli zorluk yapısı gayet başarılı." },
+      { stars: 5, text: "Konuyu bitirdikten sonra eksikleri görmek için çok iyi kaynak." }
     ];
 
     function getReviewsForBook(book) {
-      const saved = JSON.parse(localStorage.getItem("bariyer_book_reviews") || "{}");
+      const saved = JSON.parse(localStorage.getItem("bariyer_book_reviews_v2") || "{}");
       if (Array.isArray(saved[book.id])) return saved[book.id];
       if (initialReviews[book.id]) return [...initialReviews[book.id]];
       const idx = book.id % fallbackReviewPool.length;
@@ -1536,16 +1619,16 @@
       ];
     }
 
-    function saveReviewForBook(bookId, authorName, commentText) {
+    function saveReviewForBook(bookId, stars, commentText) {
       const currentBook = books.find(b => b.id === bookId);
       const list = getReviewsForBook(currentBook);
       list.unshift({
-        author: authorName || "Öğrenci",
+        stars: Number(stars) || 5,
         text: commentText
       });
-      const saved = JSON.parse(localStorage.getItem("bariyer_book_reviews") || "{}");
+      const saved = JSON.parse(localStorage.getItem("bariyer_book_reviews_v2") || "{}");
       saved[bookId] = list;
-      localStorage.setItem("bariyer_book_reviews", JSON.stringify(saved));
+      localStorage.setItem("bariyer_book_reviews_v2", JSON.stringify(saved));
     }
 
     const exams = [
@@ -1582,7 +1665,7 @@
     let activeSession = "ALL";
     let searchQuery = "";
     let cart = [];
-    let currentInspectedBookId = null;
+    let selectedStarValue = 5;
 
     function syncBodyScrollLock() {
       const inspectOpen = document.getElementById("inspect-drawer").classList.contains("open");
@@ -1766,11 +1849,30 @@
         .replace(/"/g, "&quot;");
     }
 
+    function renderStarButtons(activeCount) {
+      return [1, 2, 3, 4, 5].map(n => `
+        <button
+          type="button"
+          class="star-btn ${n <= activeCount ? "active" : ""}"
+          onclick="selectStar(${n})"
+          aria-label="${n} yıldız ver"
+        >★</button>
+      `).join("");
+    }
+
+    function selectStar(val) {
+      selectedStarValue = val;
+      const container = document.getElementById("star-picker");
+      if (container) container.innerHTML = renderStarButtons(selectedStarValue);
+      const label = document.getElementById("star-selected-badge");
+      if (label) label.textContent = `${selectedStarValue}.0 ★`;
+    }
+
     /* Büyük İnceleme Çekmecesi */
-    function openInspect(id) {
+    function openInspect(id, keepStarSelection = false) {
       const book = books.find(b => b.id === id);
       if (!book) return;
-      currentInspectedBookId = book.id;
+      if (!keepStarSelection) selectedStarValue = 5;
 
       const reviews = getReviewsForBook(book);
       const related = getRelatedBooks(book);
@@ -1822,16 +1924,17 @@
 
         <div class="reviews-box">
           <div class="reviews-head">
-            <h4 style="font-size:1.12rem;">Öğrenci Yorumları (${reviews.length})</h4>
+            <h4 style="font-size:1.12rem;">Yorumlar (${reviews.length})</h4>
             <span class="pill">Puan: 5.0 ★</span>
           </div>
 
           <form class="review-form" onsubmit="submitBookReview(event, ${book.id})">
-            <div class="review-form-row">
-              <input type="text" id="rev-author" class="review-input" placeholder="Ad Soyad" required />
-              <select id="rev-rating" class="review-select" aria-label="Puan">
-                <option value="5.0" selected>5.0 ★ (Mükemmel)</option>
-              </select>
+            <div class="star-picker-row">
+              <span class="star-picker-label">Yıldız vermek için tıkla:</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="star-picker" id="star-picker">${renderStarButtons(selectedStarValue)}</div>
+                <span class="pill" id="star-selected-badge">${selectedStarValue}.0 ★</span>
+              </div>
             </div>
             <textarea id="rev-text" class="review-textarea" placeholder="Kitap hakkındaki yorumunu yaz..." required></textarea>
             <div style="display:flex; justify-content:flex-end;">
@@ -1840,15 +1943,16 @@
           </form>
 
           <div class="reviews-list" id="sheet-reviews-list">
-            ${reviews.map(r => `
-              <div class="review-item">
-                <div class="review-top">
-                  <strong>${escapeHtml(r.author)}</strong>
-                  <span class="review-stars">5.0 ★</span>
+            ${reviews.map(r => {
+              const s = Number(r.stars) || 5;
+              const starText = "★".repeat(s) + "☆".repeat(5 - s);
+              return `
+                <div class="review-item">
+                  <div class="review-stars">${starText} (${s}.0)</div>
+                  <p class="review-text">${escapeHtml(r.text)}</p>
                 </div>
-                <p class="review-text">${escapeHtml(r.text)}</p>
-              </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
         </div>
 
@@ -1876,17 +1980,18 @@
 
       const backdrop = document.getElementById("inspect-drawer");
       backdrop.classList.add("open");
-      backdrop.querySelector(".inspect-sheet").scrollTop = 0;
+      if (!keepStarSelection) {
+        backdrop.querySelector(".inspect-sheet").scrollTop = 0;
+      }
       syncBodyScrollLock();
     }
 
     function submitBookReview(e, bookId) {
       e.preventDefault();
-      const author = document.getElementById("rev-author").value.trim();
       const text = document.getElementById("rev-text").value.trim();
       if (!text) return;
-      saveReviewForBook(bookId, author, text);
-      openInspect(bookId);
+      saveReviewForBook(bookId, selectedStarValue, text);
+      openInspect(bookId, false);
     }
 
     function closeInspect() {
