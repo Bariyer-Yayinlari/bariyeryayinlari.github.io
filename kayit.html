@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bariyer Yayınları | Deneme Sınavı Kayıt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffafa;
+      --surface: #ffffff;
+      --surface-2: #fef2f2;
+      --ink: #181012;
+      --muted: #5c494d;
+      --line: #f3d5d7;
+      --brand: #b91c1c;
+      --brand-dark: #7f1d1d;
+      --brand-soft: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 12px 30px -12px rgba(127, 29, 29, 0.14);
+    }
+
+    body.dark {
+      --bg: #0b0708;
+      --surface: #150c0e;
+      --surface-2: #201215;
+      --ink: #fff5f5;
+      --muted: #d4b2b6;
+      --line: #36191d;
+      --brand: #ef4444;
+      --brand-dark: #dc2626;
+      --brand-soft: rgba(239, 68, 68, 0.16);
+      --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(820px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      transition: all 0.25s ease;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 92px;
+      gap: 12px;
+      transition: height 0.25s ease;
+    }
+
+    header.scrolled .nav {
+      height: 64px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      height: 70px;
+      transition: height 0.25s ease;
+    }
+
+    header.scrolled .logo {
+      height: 44px;
+    }
+
+    .logo img {
+      height: 100%;
+      width: auto;
+      max-width: 300px;
+      object-fit: contain;
+      display: block;
+      transition: max-width 0.25s ease;
+    }
+
+    header.scrolled .logo img {
+      max-width: 185px;
+    }
+
+    body.dark .logo img {
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) contrast(1.06);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost, .btn-primary, .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-secondary:hover, .btn-ghost:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 0 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      border-color: var(--brand);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 22px;
+    }
+
+    footer {
+      background: #090506;
+      color: #ffe4e6;
+      padding: 24px 0;
+      font-size: 0.88rem;
+      border-top: 1px solid #2a1216;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mobile-bottom-contact {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav { height: 78px; }
+      header.scrolled .nav { height: 58px; }
+      .logo { height: 58px; }
+      header.scrolled .logo { height: 40px; }
+      body { padding-bottom: 58px; }
+      .mobile-bottom-contact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface);
+        border-top: 2px solid var(--brand);
+        padding: 10px 14px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        font-size: 0.82rem;
+      }
+      .mobile-bottom-contact a {
+        background: var(--brand);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="reg-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="Bariyer Yayınları Ana Sayfa">
+        <img class="brand-logo-img" src="IMG-20261128-WA0040.jpg" alt="Bariyer Yayınları Logosu" />
+      </a>
+      <div class="nav-right">
+        <button type="button" class="btn-ghost" id="theme-toggle" onclick="toggleTheme()">🌙 Karanlık</button>
+        <a href="index.html" class="btn-secondary">← Ana Sayfa</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="card">
+        <h1>Deneme Sınavı Kayıt Formu</h1>
+        <p class="sub">Kayıt bilgilerinizi doldurup doğrudan dosyaya kaydedebilirsiniz.</p>
+
+        <form id="reg-form" onsubmit="handleSubmit(event)">
+          <div class="field">
+            <label for="deneme">Deneme Dönemi</label>
+            <select id="deneme" required>
+              <option value="1. Deneme Sınavı (25–28 Aralık 2026)">1. Deneme Sınavı (25–28 Aralık 2026 — Son Başvuru: 20 Aralık 2026)</option>
+              <option value="2. Deneme Sınavı (12–15 Mart 2027)">2. Deneme Sınavı (12–15 Mart 2027 — Son Başvuru: 7 Mart 2027)</option>
+              <option value="3. Deneme Sınavı (18–21 Mayıs 2027)">3. Deneme Sınavı (18–21 Mayıs 2027 — Son Başvuru: 13 Mayıs 2027)</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ad-soyad">Ad Soyad</label>
+              <input type="text" id="ad-soyad" placeholder="Ad Soyad" required />
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon</label>
+              <input type="tel" id="telefon" placeholder="Telefon Numarası" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="il">İl</label>
+              <select id="il" onchange="populateDistricts()" required>
+                <option value="">İl Seçiniz</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ilce">İlçe</label>
+              <select id="ilce" required>
+                <option value="">Önce İl Seçiniz</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="oturum">Oturum / Alan</label>
+            <select id="oturum" required>
+              <option value="TYT">TYT</option>
+              <option value="AYT Sayısal">AYT Sayısal</option>
+              <option value="AYT Eşit Ağırlık">AYT Eşit Ağırlık</option>
+              <option value="AYT Sözel">AYT Sözel</option>
+              <option value="TYT + AYT">TYT + AYT</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Kaydı Dosyaya Yaz (.json)</button>
+            <button type="button" class="btn-secondary" onclick="exportRecords('csv')">CSV Dosyası İndir</button>
+          </div>
+
+          <p class="status" id="status-msg"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Bariyer Yayınları</strong> — iletisim@bariyeryayinlari.com</div>
+      <div>bariyer-yayinlari.github.io</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bottom-contact">
+    <span>İletişim: <strong>iletisim@bariyeryayinlari.com</strong></span>
+    <a href="mailto:iletisim@bariyeryayinlari.com">Mail Gönder</a>
+  </div>
+
+  <script>
+    const ilIlceData = {
+      "Adana": ["Seyhan", "Yüreğir", "Çukurova", "Sarıçam", "Ceyhan"],
+      "Ankara": ["Çankaya", "Keçiören", "Yenimahalle", "Mamak", "Etimesgut", "Sincan", "Altındağ", "Gölbaşı"],
+      "Antalya": ["Muratpaşa", "Kepez", "Konyaaltı", "Aksu", "Alanya", "Manavgat"],
+      "Bursa": ["Osmangazi", "Nilüfer", "Yıldırım", "İnegöl", "Mudanya"],
+      "Eskişehir": ["Odunpazarı", "Tepebaşı"],
+      "Gaziantep": ["Şahinbey", "Şehitkamil", "Nizip"],
+      "İstanbul": ["Kadıköy", "Beşiktaş", "Üsküdar", "Şişli", "Bakırköy", "Ümraniye", "Maltepe", "Kartal", "Pendik", "Fatih", "Beylikdüzü", "Başakşehir"],
+      "İzmir": ["Konak", "Karşıyaka", "Bornova", "Buca", "Çiğli", "Gaziemir", "Balçova"],
+      "Kayseri": ["Melikgazi", "Kocasinan", "Talas"],
+      "Kocaeli": ["İzmit", "Gebze", "Darıca", "Kartepe", "Başiskele"],
+      "Konya": ["Selçuklu", "Meram", "Karatay"],
+      "Mersin": ["Yenişehir", "Mezitli", "Toroslar", "Akdeniz"],
+      "Samsun": ["İlkadım", "Atakum", "Canik"],
+      "Trabzon": ["Ortahisar", "Akçaabat", "Yomra"]
+    };
+
+    let records = JSON.parse(localStorage.getItem("bariyer_kayit_dosyasi") || "[]");
+    let fileHandle = null;
+
+    function initTheme() {
+      const saved = localStorage.getItem("bariyer_theme");
+      if (saved === "dark" || saved === "light") {
+        document.body.classList.toggle("dark", saved === "dark");
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.body.classList.toggle("dark", prefersDark);
+      }
+      updateThemeBtn();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("bariyer_theme", isDark ? "dark" : "light");
+      updateThemeBtn();
+    }
+
+    function updateThemeBtn() {
+      const isDark = document.body.classList.contains("dark");
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.textContent = isDark ? "☀️ Açık" : "🌙 Karanlık";
+    }
+
+    function cleanLogoBackgrounds() {
+      const imgs = document.querySelectorAll(".brand-logo-img");
+      const srcImg = new Image();
+      srcImg.crossOrigin = "anonymous";
+      srcImg.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = srcImg.naturalWidth;
+          canvas.height = srcImg.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(srcImg, 0, 0);
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i] > 236 && d[i + 1] > 236 && d[i + 2] > 236) {
+              d[i + 3] = 0;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          const transparentUrl = canvas.toDataURL("image/png");
+          imgs.forEach(el => { el.src = transparentUrl; });
+        } catch (e) {}
+      };
+      srcImg.src = "IMG-20261128-WA0040.jpg";
+    }
+
+    window.addEventListener("scroll", () => {
+      const h = document.getElementById("reg-header");
+      if (h) h.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    function populateCities() {
+      const ilSelect = document.getElementById("il");
+      Object.keys(ilIlceData).sort((a, b) => a.localeCompare(b, "tr")).forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        ilSelect.appendChild(opt);
+      });
+    }
+
+    function populateDistricts() {
+      const il = document.getElementById("il").value;
+      const ilceSelect = document.getElementById("ilce");
+      ilceSelect.innerHTML = `<option value="">İlçe Seçiniz</option>`;
+      if (!il || !ilIlceData[il]) return;
+      ilIlceData[il].forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        ilceSelect.appendChild(opt);
+      });
+    }
+
+    function applyQueryExam() {
+      const params = new URLSearchParams(window.location.search);
+      const denemeParam = params.get("deneme");
+      if (!denemeParam) return;
+      const sel = document.getElementById("deneme");
+      for (const opt of sel.options) {
+        if (opt.value === denemeParam) {
+          sel.value = denemeParam;
+          break;
+        }
+      }
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const entry = {
+        kayitZamani: new Date().toISOString(),
+        deneme: document.getElementById("deneme").value,
+        adSoyad: document.getElementById("ad-soyad").value.trim(),
+        telefon: document.getElementById("telefon").value.trim(),
+        il: document.getElementById("il").value,
+        ilce: document.getElementById("ilce").value,
+        oturum: document.getElementById("oturum").value
+      };
+
+      records.push(entry);
+      localStorage.setItem("bariyer_kayit_dosyasi", JSON.stringify(records));
+      await writeJsonFile();
+      e.target.reset();
+      populateDistricts();
+      applyQueryExam();
+    }
+
+    async function writeJsonFile() {
+      const content = JSON.stringify(records, null, 2);
+      const filename = "bariyer-kayitlar.json";
+
+      if ("showSaveFilePicker" in window) {
+        try {
+          if (!fileHandle) {
+            fileHandle = await window.showSaveFilePicker({
+              suggestedName: filename,
+              types: [{ description: "JSON Dosyası", accept: { "application/json": [".json"] } }]
+            });
+          }
+          const writable = await fileHandle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          document.getElementById("status-msg").textContent =
+            `Kayıt "${fileHandle.name}" dosyasına yazıldı.`;
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") {
+            document.getElementById("status-msg").textContent =
+              "Dosya seçimi iptal edildi; kayıt tarayıcı belleğine eklendi.";
+            return;
+          }
+          fileHandle = null;
+        }
+      }
+
+      downloadBlob(content, filename, "application/json;charset=utf-8;");
+      document.getElementById("status-msg").textContent =
+        `Kayıt eklendi ve "${filename}" dosyası indirildi.`;
+    }
+
+    function exportRecords(format) {
+      if (records.length === 0) {
+        document.getElementById("status-msg").textContent = "Henüz kaydedilmiş veri bulunmuyor.";
+        return;
+      }
+      const header = "KayitZamani,Deneme,AdSoyad,Telefon,Il,Ilce,Oturum";
+      const rows = records.map(r =>
+        [r.kayitZamani, r.deneme, r.adSoyad, r.telefon, r.il, r.ilce, r.oturum]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      downloadBlob([header, ...rows].join("\n"), "bariyer-kayitlar.csv", "text/csv;charset=utf-8;");
+      document.getElementById("status-msg").textContent = `"bariyer-kayitlar.csv" dosyası indirildi.`;
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    initTheme();
+    cleanLogoBackgrounds();
+    populateCities();
+    applyQueryExam();
+  </script>
+</body>
+</html>
