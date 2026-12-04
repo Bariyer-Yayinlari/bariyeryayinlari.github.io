@@ -3,32 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bariyer Yayınları | YKS Kitapları ve Yazar Kadrosu</title>
+  <title>Bariyer Yayınları | YKS Kitapları, Deneme Takvimi ve Yazar Kadrosu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #fffafa;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --brand: #1d4ed8;
-      --brand-dark: #1e3a8a;
-      --brand-soft: #eff6ff;
-      --accent: #0ea5e9;
+      --surface-2: #fef2f2;
+      --ink: #181012;
+      --muted: #5c494d;
+      --line: #f3d5d7;
+      --brand: #b91c1c;
+      --brand-dark: #7f1d1d;
+      --brand-soft: #fee2e2;
+      --accent: #ef4444;
+      --urgent-bg: #fef2f2;
+      --urgent-border: #ef4444;
       --radius: 14px;
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow: 0 12px 30px -12px rgba(127, 29, 29, 0.14);
+    }
+
+    body.dark {
+      --bg: #12090a;
+      --surface: #1d0e10;
+      --surface-2: #281215;
+      --ink: #fff5f5;
+      --muted: #d4b2b6;
+      --line: #3b1c20;
+      --brand: #ef4444;
+      --brand-dark: #dc2626;
+      --brand-soft: rgba(239, 68, 68, 0.16);
+      --accent: #f87171;
+      --urgent-bg: rgba(220, 38, 38, 0.16);
+      --urgent-border: #ef4444;
+      --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -40,10 +61,11 @@
 
     /* Üst Bilgi Bandı */
     .topbar {
-      background: var(--ink);
-      color: #e2e8f0;
+      background: #140709;
+      color: #ffe4e6;
       font-size: 0.85rem;
       padding: 8px 0;
+      border-bottom: 1px solid #331418;
     }
     .topbar .container {
       display: flex;
@@ -58,7 +80,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -67,36 +89,61 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 20px;
+      gap: 14px;
     }
     .logo {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      height: 52px;
+      height: 50px;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
     }
     .logo img {
       height: 100%;
       width: auto;
-      max-width: 240px;
+      max-width: 210px;
       object-fit: contain;
       display: block;
     }
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       font-weight: 500;
       color: var(--muted);
+      font-size: 0.95rem;
     }
     .nav-links a:hover { color: var(--brand); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--brand); color: var(--brand); }
 
     .cart-btn {
       background: var(--brand);
       color: #fff;
       border: none;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
       font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -107,10 +154,10 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 56px 0 44px;
       background:
-        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.14), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(29, 78, 216, 0.12), transparent 45%);
+        radial-gradient(circle at 85% 15%, rgba(239, 68, 68, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(185, 28, 28, 0.12), transparent 45%);
       border-bottom: 1px solid var(--line);
     }
     .hero-grid {
@@ -123,14 +170,14 @@
       display: inline-block;
       background: var(--brand-soft);
       color: var(--brand);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.85rem;
       padding: 6px 12px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
     h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-size: clamp(2rem, 4vw, 3.05rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
@@ -143,29 +190,37 @@
     }
     .hero-actions {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .btn-primary {
       background: var(--brand);
       color: #fff;
-      padding: 13px 22px;
+      padding: 12px 20px;
       border-radius: 11px;
       font-weight: 600;
       border: none;
       cursor: pointer;
       transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-primary:hover { background: var(--brand-dark); }
     .btn-secondary {
       background: var(--surface);
       color: var(--ink);
-      padding: 13px 22px;
+      padding: 12px 20px;
       border-radius: 11px;
       font-weight: 600;
       border: 1px solid var(--line);
       cursor: pointer;
       transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
 
@@ -183,7 +238,7 @@
       gap: 14px;
     }
     .stat-box {
-      background: var(--bg);
+      background: var(--surface-2);
       padding: 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
@@ -192,33 +247,85 @@
     .stat-label { font-size: 0.82rem; color: var(--muted); }
 
     /* Bölümler */
-    section { padding: 64px 0; }
+    section { padding: 60px 0; }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .section-title { font-size: 1.85rem; letter-spacing: -0.02em; }
-    .section-sub { color: var(--muted); max-width: 56ch; }
-
-    /* Filtreler */
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
       margin-bottom: 24px;
     }
+    .section-title { font-size: 1.8rem; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); max-width: 58ch; }
+
+    /* Gelişmiş Filtreleme Paneli */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .filter-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .search-input:focus {
+      outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      border-color: var(--brand);
+    }
+    .session-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .session-tab {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .session-tab.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .filter-btn {
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--muted);
-      font-weight: 500;
-      font-size: 0.9rem;
+      font-weight: 600;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -231,7 +338,7 @@
     /* Kitap Grid */
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 22px;
     }
     .book-card {
@@ -250,7 +357,7 @@
     }
     .book-cover {
       height: 260px;
-      background: var(--bg);
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -268,17 +375,16 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(127, 29, 29, 0.88);
       color: #fff;
-      backdrop-filter: blur(4px);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
     .book-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-    .book-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
-    .book-author { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .book-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; }
+    .book-author { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
     .book-footer {
       margin-top: auto;
       display: flex;
@@ -287,14 +393,15 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+    .price { font-size: 1.12rem; font-weight: 800; color: var(--ink); }
     .add-btn {
       background: var(--brand-soft);
       color: var(--brand);
       border: none;
       padding: 8px 12px;
       border-radius: 9px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -308,27 +415,27 @@
     }
     .authors-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 20px;
     }
     .author-card {
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 20px;
     }
     .author-avatar {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
       background: var(--brand);
       color: #fff;
       display: grid;
       place-items: center;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 12px;
     }
-    .author-name { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+    .author-name { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
     .subject-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       font-size: 0.78rem;
@@ -339,14 +446,197 @@
       border-radius: 999px;
     }
 
-    /* Sepet Modal / Panel */
+    /* Deneme Takvimi Bölümü */
+    .exams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .exam-card.urgent {
+      background: var(--urgent-bg);
+      border: 2px solid var(--urgent-border);
+    }
+    .urgent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      animation: pulseUrgent 1.8s infinite;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .cd-cell {
+      background: var(--surface);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .cd-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #dc2626;
+      line-height: 1.2;
+    }
+    .cd-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .exam-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .deadline-red {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    /* Kayıt Sayfası / Bölümü & Dosya Kayıt */
+    .register-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .register-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .form-box, .records-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .record-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    /* Açılış Popup */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 9, 10, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .popup-backdrop.open { display: flex; }
+    .popup-card {
+      width: min(470px, 100%);
+      background: var(--surface);
+      border: 2px solid #dc2626;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .popup-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .popup-close:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+    .popup-register-link {
+      display: inline-block;
+      margin-top: 14px;
+      width: 100%;
+      text-align: center;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      border: none;
+      font-size: 0.98rem;
+    }
+    .popup-register-link:hover { background: #991b1b; }
+
+    /* Sepet Çekmecesi */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       justify-content: flex-end;
-      z-index: 100;
+      z-index: 150;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
@@ -370,10 +660,11 @@
     }
 
     footer {
-      background: var(--ink);
-      color: #cbd5e1;
+      background: #140709;
+      color: #ffe4e6;
       padding: 36px 0;
       font-size: 0.9rem;
+      border-top: 1px solid #331418;
     }
     .footer-inner {
       display: flex;
@@ -383,9 +674,35 @@
       gap: 16px;
     }
 
+    .mobile-bottom-contact {
+      display: none;
+    }
+
     @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid, .register-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .mobile-bottom-contact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface);
+        border-top: 2px solid var(--brand);
+        padding: 12px 16px;
+        position: sticky;
+        bottom: 0;
+        z-index: 90;
+        font-size: 0.85rem;
+      }
+      .mobile-bottom-contact a {
+        background: var(--brand);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
     }
   </style>
 </head>
@@ -406,11 +723,18 @@
       <nav class="nav-links">
         <a href="#kitaplar">Kitaplar</a>
         <a href="#yazarlarimiz">Yazarlarımız</a>
+        <a href="#deneme-takvimi">Deneme Takvimi</a>
+        <a href="#kayit-sayfasi">Kayıt</a>
         <a href="#iletisim">İletişim</a>
       </nav>
-      <button class="cart-btn" onclick="toggleCart(true)">
-        Sepet (<span id="cart-count">0</span>)
-      </button>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Karanlık / Açık Mod">
+          🌙 Karanlık
+        </button>
+        <button class="cart-btn" onclick="toggleCart(true)">
+          Sepet (<span id="cart-count">0</span>)
+        </button>
+      </div>
     </div>
   </header>
 
@@ -421,11 +745,12 @@
         <h1>Sınav Hedefine Giden Yolda Net ve Güçlü Kaynaklar</h1>
         <p>
           Bariyer Yayınları; TYT ve AYT müfredatına birebir uyumlu soru bankaları, konu anlatımları
-          ve branş denemeleriyle öğrencilerin analitik düşünme ve hız becerisini geliştirmeyi hedefler.
+          ve Türkiye geneli deneme sınavlarıyla öğrencilerin analitik düşünme ve hız becerisini geliştirmeyi hedefler.
         </p>
         <div class="hero-actions">
           <a href="#kitaplar" class="btn-primary">Kitapları İncele</a>
-          <a href="#yazarlarimiz" class="btn-secondary">Yazar Kadromuz</a>
+          <a href="#deneme-takvimi" class="btn-secondary">Deneme Takvimi</a>
+          <a href="#kayit-sayfasi" class="btn-secondary">Deneme Kaydı</a>
         </div>
       </div>
 
@@ -433,7 +758,7 @@
         <h3>Yayın Kataloğu Özeti</h3>
         <div class="stat-list">
           <div class="stat-box">
-            <div class="stat-num">17</div>
+            <div class="stat-num">18</div>
             <div class="stat-label">Soru Bankası</div>
           </div>
           <div class="stat-box">
@@ -441,8 +766,8 @@
             <div class="stat-label">Alan Uzmanı Yazar</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">TYT &amp; AYT</div>
-            <div class="stat-label">ÖSYM Tarzı Soru Havuzu</div>
+            <div class="stat-num">3 Dönem</div>
+            <div class="stat-label">Deneme Sınavı</div>
           </div>
           <div class="stat-box">
             <div class="stat-num">Video</div>
@@ -458,11 +783,29 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">Kitaplarımız</h2>
-          <p class="section-sub">Branşa göre filtreleyebilir veya sepetine ekleyerek sipariş taslağı oluşturabilirsin.</p>
+          <p class="section-sub">Oturum, branş veya yazar/kitap adına göre filtreleyip sepete ekleyebilirsin.</p>
         </div>
       </div>
 
-      <div class="filters" id="filter-bar"></div>
+      <div class="filter-panel">
+        <div class="filter-top">
+          <input
+            type="text"
+            id="book-search"
+            class="search-input"
+            placeholder="Kitap adı, branş veya yazar ara..."
+            oninput="setSearch(this.value)"
+          />
+          <div class="session-tabs" id="session-tabs">
+            <button class="session-tab active" data-session="ALL" onclick="setSession('ALL')">Tümü</button>
+            <button class="session-tab" data-session="TYT" onclick="setSession('TYT')">TYT</button>
+            <button class="session-tab" data-session="AYT" onclick="setSession('AYT')">AYT</button>
+            <button class="session-tab" data-session="TYT-AYT" onclick="setSession('TYT-AYT')">TYT-AYT</button>
+          </div>
+        </div>
+        <div class="filters" id="filter-bar"></div>
+      </div>
+
       <div class="books-grid" id="books-grid"></div>
     </div>
   </section>
@@ -480,16 +823,114 @@
     </div>
   </section>
 
+  <section id="deneme-takvimi">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Deneme Takvimi</h2>
+          <p class="section-sub">Her deneme için son başvuru tarihi, sınav tarihinden 5 gün önce olarak belirlenmiştir.</p>
+        </div>
+      </div>
+
+      <div class="exams-grid" id="exams-grid"></div>
+    </div>
+  </section>
+
+  <section id="kayit-sayfasi" class="register-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Deneme Sınavı Kayıt Sayfası</h2>
+          <p class="section-sub">Bilgilerini doldur ve kayıtları doğrudan bir dosyaya (.json veya .csv) kaydet.</p>
+        </div>
+      </div>
+
+      <div class="register-grid">
+        <form class="form-box" id="exam-reg-form" onsubmit="handleExamRegistration(event)">
+          <div class="field">
+            <label for="reg-exam">Deneme Dönemi</label>
+            <select id="reg-exam" required></select>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="reg-name">Ad Soyad</label>
+              <input type="text" id="reg-name" placeholder="Örn: Mehmet Fatih Kavacık" required />
+            </div>
+            <div class="field">
+              <label for="reg-phone">Telefon</label>
+              <input type="tel" id="reg-phone" placeholder="05xx xxx xx xx" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="reg-track">Alan / Oturum</label>
+              <select id="reg-track" required>
+                <option value="Sayısal (TYT-AYT)">Sayısal (TYT-AYT)</option>
+                <option value="Eşit Ağırlık (TYT-AYT)">Eşit Ağırlık (TYT-AYT)</option>
+                <option value="Sözel (TYT-AYT)">Sözel (TYT-AYT)</option>
+                <option value="Yalnızca TYT">Yalnızca TYT</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-city">İl / İlçe</label>
+              <input type="text" id="reg-city" placeholder="Örn: Ankara / Keçiören" required />
+            </div>
+          </div>
+
+          <div class="hero-actions" style="margin-top: 8px;">
+            <button type="submit" class="btn-primary">Kaydı Ekle</button>
+            <button type="button" class="btn-secondary" onclick="saveRegistrationsToFile('json')">Dosyaya Kaydet (.json)</button>
+            <button type="button" class="btn-secondary" onclick="saveRegistrationsToFile('csv')">Dosyaya Kaydet (.csv)</button>
+          </div>
+          <p id="file-status" style="margin-top:10px; font-size:0.84rem; color:var(--muted);"></p>
+        </form>
+
+        <div class="records-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Kayıt Listesi (<span id="reg-count">0</span>)</h3>
+            <button type="button" class="theme-btn" onclick="clearRegistrations()">Listeyi Temizle</button>
+          </div>
+          <div id="records-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer id="iletisim">
     <div class="container footer-inner">
       <div>
-        <strong>Bariyer Yayınları</strong> — Tüm hakları saklıdır.
+        <strong>Bariyer Yayınları</strong> — Tüm hakları saklıdır.<br />
+        E-posta: <strong>iletisim@bariyeryayinlari.com</strong>
       </div>
       <div>
-        Yazar Kadrosu &amp; Yayın Kataloğu • bariyer-yayinlari.github.io
+        Yazar Kadrosu, Deneme Takvimi &amp; Yayın Kataloğu • bariyer-yayinlari.github.io
       </div>
     </div>
   </footer>
+
+  <!-- Mobilde İletişim Alt Barı -->
+  <div class="mobile-bottom-contact">
+    <span>İletişim: <strong>iletisim@bariyeryayinlari.com</strong></span>
+    <a href="mailto:iletisim@bariyeryayinlari.com">Mail Gönder</a>
+  </div>
+
+  <!-- Açılış Popup (Denemeye Kalan Gün) -->
+  <div class="popup-backdrop" id="welcome-popup" onclick="handlePopupBackdrop(event)">
+    <div class="popup-card">
+      <button class="popup-close" onclick="closePopup()" aria-label="Kapat">✕</button>
+      <span class="urgent-badge">🚨 ACİL DENEME SAYACI</span>
+      <h3 style="font-size:1.35rem; margin-bottom:6px;">Sonraki Deneme: 25–28 Aralık 2026</h3>
+      <p style="font-size:0.92rem; color:var(--muted);">
+        Son Başvuru Tarihi: <span class="deadline-red">20 Aralık 2026</span> (Sınavdan 5 gün önce)
+      </p>
+
+      <div class="countdown-box" id="popup-countdown"></div>
+
+      <button type="button" class="popup-register-link" onclick="openRegistrationFromPopup()">
+        Kayıt için tıklayınız
+      </button>
+    </div>
+  </div>
 
   <!-- Sepet Çekmecesi -->
   <div class="drawer-backdrop" id="cart-drawer" onclick="handleBackdropClick(event)">
@@ -497,7 +938,7 @@
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h3>Sipariş Sepeti</h3>
-          <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✕</button>
+          <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; color:var(--ink); cursor:pointer;">✕</button>
         </div>
         <div class="drawer-items" id="cart-items"></div>
       </div>
@@ -525,31 +966,106 @@
     ];
 
     const books = [
-      { id: 1, title: "TYT Tarih Soru Bankası", branch: "Tarih", author: "Emirhan Demirtaş", price: 275, img: "IMG-20261204-WA0023.jpg" },
-      { id: 2, title: "AYT Fizik Soru Bankası", branch: "Fizik", author: "Ömer Dönmez", price: 310, img: "IMG-20261204-WA0024.jpg" },
-      { id: 3, title: "TYT Matematik Soru Bankası", branch: "Matematik", author: "Mehmet Fatih Kavacık", price: 340, img: "IMG-20261204-WA0025.jpg" },
-      { id: 4, title: "AYT Biyoloji Soru Bankası", branch: "Biyoloji", author: "Ömer Dönmez, Yunus Emre Çiftçi", price: 300, img: "IMG-20261204-WA0026.jpg" },
-      { id: 5, title: "AYT Edebiyat Soru Bankası", branch: "Edebiyat", author: "Mehmet Akif Atasoy, Yunus Emre Çelik", price: 295, img: "IMG-20261204-WA0028.jpg" },
-      { id: 6, title: "AYT Kimya Soru Bankası", branch: "Kimya", author: "Yunus Emre Çiftçi", price: 295, img: "IMG-20261204-WA0027.jpg" },
-      { id: 7, title: "TYT - AYT Din Kültürü ve Ahlak Bilgisi Soru Bankası", branch: "Din Kültürü ve Ahlak Bilgisi", author: "Yusuf Emre Ceyhan", price: 210, img: "IMG-20261204-WA0029.jpg" },
-      { id: 8, title: "TYT - AYT Felsefe ve Grubu Soru Bankası", branch: "Felsefe ve Grubu", author: "Yusuf Emre Ceyhan", price: 240, img: "IMG-20261204-WA0030.jpg" },
-      { id: 9, title: "TYT Coğrafya Soru Bankası", branch: "Coğrafya", author: "Mert Çelik", price: 260, img: "IMG-20261204-WA0031.jpg" },
-      { id: 10, title: "TYT Türkçe Soru Bankası", branch: "Türkçe", author: "Mehmet Akif Atasoy", price: 290, img: "IMG-20261204-WA0032.jpg" },
-      { id: 11, title: "TYT Fizik Soru Bankası", branch: "Fizik", author: "Muhammed Furkan Maviş", price: 305, img: "IMG-20261204-WA0033.jpg" },
-      { id: 12, title: "AYT Matematik Soru Bankası", branch: "Matematik", author: "Mehmet Fatih Kavacık", price: 350, img: "IMG-20261204-WA0034.jpg" },
-      { id: 13, title: "TYT Kimya Soru Bankası", branch: "Kimya", author: "Yunus Emre Çiftçi", price: 290, img: "IMG-20261204-WA0035.jpg" },
-      { id: 14, title: "TYT Biyoloji Soru Bankası", branch: "Biyoloji", author: "Ömer Dönmez", price: 290, img: "IMG-20261204-WA0036.jpg" },
-      { id: 15, title: "TYT Tarih Soru Bankası", branch: "Tarih", author: "Emirhan Demirtaş", price: 275, img: "IMG-20261204-WA0037.jpg" },
-      { id: 16, title: "TYT-AYT Geometri Soru Bankası", branch: "Geometri", author: "Mehmet Fatih Kavacık, Muhammed Furkan Maviş", price: 330, img: "IMG-20261204-WA0038.jpg" },
-      { id: 17, title: "TYT Paragraf Soru Bankası", branch: "Paragraf", author: "Mehmet Akif Atasoy, Yunus Emre Çelik", price: 265, img: "IMG-20261204-WA0039.jpg" },
-      { id: 18, title: "AYT Coğrafya Soru Bankası", branch: "Coğrafya", author: "Mert Çelik", price: 265, img: "WA_1796403741901.jpg" }
+      { id: 1, title: "TYT Tarih Soru Bankası", branch: "Tarih", session: "TYT", author: "Emirhan Demirtaş", price: 275, img: "IMG-20261204-WA0023.jpg" },
+      { id: 2, title: "AYT Fizik Soru Bankası", branch: "Fizik", session: "AYT", author: "Ömer Dönmez", price: 310, img: "IMG-20261204-WA0024.jpg" },
+      { id: 3, title: "TYT Matematik Soru Bankası", branch: "Matematik", session: "TYT", author: "Mehmet Fatih Kavacık", price: 340, img: "IMG-20261204-WA0025.jpg" },
+      { id: 4, title: "AYT Biyoloji Soru Bankası", branch: "Biyoloji", session: "AYT", author: "Ömer Dönmez, Yunus Emre Çiftçi", price: 300, img: "IMG-20261204-WA0026.jpg" },
+      { id: 5, title: "AYT Edebiyat Soru Bankası", branch: "Edebiyat", session: "AYT", author: "Mehmet Akif Atasoy, Yunus Emre Çelik", price: 295, img: "IMG-20261204-WA0028.jpg" },
+      { id: 6, title: "AYT Kimya Soru Bankası", branch: "Kimya", session: "AYT", author: "Yunus Emre Çiftçi", price: 295, img: "IMG-20261204-WA0027.jpg" },
+      { id: 7, title: "TYT - AYT Din Kültürü ve Ahlak Bilgisi Soru Bankası", branch: "Din Kültürü ve Ahlak Bilgisi", session: "TYT-AYT", author: "Yusuf Emre Ceyhan", price: 210, img: "IMG-20261204-WA0029.jpg" },
+      { id: 8, title: "TYT - AYT Felsefe ve Grubu Soru Bankası", branch: "Felsefe ve Grubu", session: "TYT-AYT", author: "Yusuf Emre Ceyhan", price: 240, img: "IMG-20261204-WA0030.jpg" },
+      { id: 9, title: "TYT Coğrafya Soru Bankası", branch: "Coğrafya", session: "TYT", author: "Mert Çelik", price: 260, img: "IMG-20261204-WA0031.jpg" },
+      { id: 10, title: "TYT Türkçe Soru Bankası", branch: "Türkçe", session: "TYT", author: "Mehmet Akif Atasoy", price: 290, img: "IMG-20261204-WA0032.jpg" },
+      { id: 11, title: "TYT Fizik Soru Bankası", branch: "Fizik", session: "TYT", author: "Muhammed Furkan Maviş", price: 305, img: "IMG-20261204-WA0033.jpg" },
+      { id: 12, title: "AYT Matematik Soru Bankası", branch: "Matematik", session: "AYT", author: "Mehmet Fatih Kavacık", price: 350, img: "IMG-20261204-WA0034.jpg" },
+      { id: 13, title: "TYT Kimya Soru Bankası", branch: "Kimya", session: "TYT", author: "Yunus Emre Çiftçi", price: 290, img: "IMG-20261204-WA0035.jpg" },
+      { id: 14, title: "TYT Biyoloji Soru Bankası", branch: "Biyoloji", session: "TYT", author: "Ömer Dönmez", price: 290, img: "IMG-20261204-WA0036.jpg" },
+      { id: 15, title: "TYT Tarih Soru Bankası", branch: "Tarih", session: "TYT", author: "Emirhan Demirtaş", price: 275, img: "IMG-20261204-WA0037.jpg" },
+      { id: 16, title: "TYT-AYT Geometri Soru Bankası", branch: "Geometri", session: "TYT-AYT", author: "Mehmet Fatih Kavacık, Muhammed Furkan Maviş", price: 330, img: "IMG-20261204-WA0038.jpg" },
+      { id: 17, title: "TYT Paragraf Soru Bankası", branch: "Paragraf", session: "TYT", author: "Mehmet Akif Atasoy, Yunus Emre Çelik", price: 265, img: "IMG-20261204-WA0039.jpg" },
+      { id: 18, title: "AYT Coğrafya Soru Bankası", branch: "Coğrafya", session: "AYT", author: "Mert Çelik", price: 265, img: "WA_1796403741901.jpg" }
+    ];
+
+    const exams = [
+      {
+        id: "deneme-1",
+        title: "1. Deneme Sınavı (Sonraki Deneme)",
+        dateLabel: "25–28 Aralık 2026",
+        deadlineLabel: "20 Aralık 2026",
+        startIso: "2026-12-25T09:00:00+03:00",
+        urgent: true
+      },
+      {
+        id: "deneme-2",
+        title: "2. Deneme Sınavı",
+        dateLabel: "12–15 Mart 2027",
+        deadlineLabel: "7 Mart 2027",
+        startIso: "2027-03-12T09:00:00+03:00",
+        urgent: false
+      },
+      {
+        id: "deneme-3",
+        title: "3. Deneme Sınavı",
+        dateLabel: "18–21 Mayıs 2027",
+        deadlineLabel: "13 Mayıs 2027",
+        startIso: "2027-05-18T09:00:00+03:00",
+        urgent: false
+      }
     ];
 
     let activeFilter = "Tümü";
+    let activeSession = "ALL";
+    let searchQuery = "";
     let cart = [];
+    let registrations = JSON.parse(localStorage.getItem("bariyer_exam_registrations") || "[]");
+    let fileHandleRef = null;
+
+    /* Karanlık Mod */
+    function initTheme() {
+      const saved = localStorage.getItem("bariyer_theme");
+      if (saved === "dark") {
+        document.body.classList.add("dark");
+      }
+      updateThemeBtn();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("bariyer_theme", isDark ? "dark" : "light");
+      updateThemeBtn();
+    }
+
+    function updateThemeBtn() {
+      const isDark = document.body.classList.contains("dark");
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.textContent = isDark ? "☀️ Açık" : "🌙 Karanlık";
+    }
+
+    /* Filtreleme */
+    function setSession(session) {
+      activeSession = session;
+      document.querySelectorAll(".session-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.session === session);
+      });
+      renderFilters();
+      renderBooks();
+    }
+
+    function setSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderBooks();
+    }
+
+    function getSessionFilteredBooks() {
+      return activeSession === "ALL" ? books : books.filter(b => b.session === activeSession);
+    }
 
     function renderFilters() {
-      const branches = ["Tümü", ...new Set(books.map(b => b.branch))];
+      const base = getSessionFilteredBooks();
+      const branches = ["Tümü", ...new Set(base.map(b => b.branch))];
+      if (!branches.includes(activeFilter)) activeFilter = "Tümü";
+
       const bar = document.getElementById("filter-bar");
       bar.innerHTML = branches.map(b => `
         <button class="filter-btn ${b === activeFilter ? "active" : ""}" onclick="setFilter('${b.replace(/'/g, "\\'")}')">
@@ -566,12 +1082,25 @@
 
     function renderBooks() {
       const grid = document.getElementById("books-grid");
-      const list = activeFilter === "Tümü" ? books : books.filter(b => b.branch === activeFilter);
+      const list = getSessionFilteredBooks().filter(b => {
+        const matchBranch = activeFilter === "Tümü" || b.branch === activeFilter;
+        const matchSearch = !searchQuery ||
+          b.title.toLowerCase().includes(searchQuery) ||
+          b.branch.toLowerCase().includes(searchQuery) ||
+          b.author.toLowerCase().includes(searchQuery);
+        return matchBranch && matchSearch;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted);">Seçilen filtrelere uygun kitap bulunamadı.</p>`;
+        return;
+      }
+
       grid.innerHTML = list.map(book => `
         <article class="book-card">
           <div class="book-cover">
             <img src="${book.img}" alt="${book.title}" />
-            <span class="book-tag">${book.branch}</span>
+            <span class="book-tag">${book.session} • ${book.branch}</span>
           </div>
           <div class="book-body">
             <h3 class="book-title">${book.title}</h3>
@@ -601,6 +1130,213 @@
       }).join("");
     }
 
+    /* Deneme Takvimi & Sayaç */
+    function calcCountdown(targetIso) {
+      const diff = new Date(targetIso).getTime() - Date.now();
+      if (diff <= 0) {
+        return { days: 0, hours: 0, minutes: 0, seconds: 0, started: true };
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+      return { days, hours, minutes, seconds, started: false };
+    }
+
+    function countdownMarkup(cd) {
+      return `
+        <div class="cd-cell"><div class="cd-val">${cd.days}</div><div class="cd-lbl">GÜN</div></div>
+        <div class="cd-cell"><div class="cd-val">${String(cd.hours).padStart(2, "0")}</div><div class="cd-lbl">SAAT</div></div>
+        <div class="cd-cell"><div class="cd-val">${String(cd.minutes).padStart(2, "0")}</div><div class="cd-lbl">DAKİKA</div></div>
+        <div class="cd-cell"><div class="cd-val">${String(cd.seconds).padStart(2, "0")}</div><div class="cd-lbl">SANİYE</div></div>
+      `;
+    }
+
+    function renderExams() {
+      const grid = document.getElementById("exams-grid");
+      grid.innerHTML = exams.map(ex => {
+        const cd = calcCountdown(ex.startIso);
+        return `
+          <article class="exam-card ${ex.urgent ? "urgent" : ""}">
+            <div>
+              ${ex.urgent ? `<div class="urgent-badge">🔥 ACİL • SON ${cd.days} GÜN</div>` : `<span class="badge">${ex.dateLabel}</span>`}
+              <h3 style="font-size:1.18rem; margin-bottom:8px;">${ex.title}</h3>
+              <div class="exam-meta">
+                <span>📅 Sınav Tarihi: <strong>${ex.dateLabel}</strong></span>
+                <span class="deadline-red">⏰ Son Başvuru: ${ex.deadlineLabel} (5 gün önce)</span>
+              </div>
+              <div class="countdown-box" id="cd-${ex.id}">
+                ${countdownMarkup(cd)}
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="selectExamAndScroll('${ex.id}')">
+              Bu Denemeye Kayıt Ol
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      const popupCd = document.getElementById("popup-countdown");
+      if (popupCd) {
+        popupCd.innerHTML = countdownMarkup(calcCountdown(exams[0].startIso));
+      }
+    }
+
+    function populateExamSelect() {
+      const sel = document.getElementById("reg-exam");
+      sel.innerHTML = exams.map(ex => `
+        <option value="${ex.title} (${ex.dateLabel})">
+          ${ex.title} — ${ex.dateLabel} (Son Başvuru: ${ex.deadlineLabel})
+        </option>
+      `).join("");
+    }
+
+    function selectExamAndScroll(examId) {
+      const ex = exams.find(e => e.id === examId);
+      if (ex) {
+        document.getElementById("reg-exam").value = `${ex.title} (${ex.dateLabel})`;
+      }
+      document.getElementById("kayit-sayfasi").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* Popup Yönetimi */
+    function openPopup() {
+      document.getElementById("welcome-popup").classList.add("open");
+    }
+
+    function closePopup() {
+      document.getElementById("welcome-popup").classList.remove("open");
+    }
+
+    function handlePopupBackdrop(e) {
+      if (e.target.id === "welcome-popup") closePopup();
+    }
+
+    function openRegistrationFromPopup() {
+      closePopup();
+      selectExamAndScroll("deneme-1");
+    }
+
+    /* Kayıt & Dosyaya Yazma */
+    function renderRegistrations() {
+      const list = document.getElementById("records-list");
+      const countEl = document.getElementById("reg-count");
+      countEl.textContent = registrations.length;
+
+      if (registrations.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Henüz kayıt eklenmedi.</p>`;
+        return;
+      }
+
+      list.innerHTML = registrations.map((r, idx) => `
+        <div class="record-item">
+          <strong>#${idx + 1} — ${r.name}</strong> (${r.track})<br/>
+          <span style="color:var(--muted);">${r.exam} • ${r.phone} • ${r.city}</span>
+        </div>
+      `).join("");
+    }
+
+    async function handleExamRegistration(e) {
+      e.preventDefault();
+      const entry = {
+        id: Date.now(),
+        createdAt: new Date().toISOString(),
+        exam: document.getElementById("reg-exam").value,
+        name: document.getElementById("reg-name").value.trim(),
+        phone: document.getElementById("reg-phone").value.trim(),
+        track: document.getElementById("reg-track").value,
+        city: document.getElementById("reg-city").value.trim()
+      };
+
+      registrations.push(entry);
+      localStorage.setItem("bariyer_exam_registrations", JSON.stringify(registrations));
+      renderRegistrations();
+      e.target.reset();
+      populateExamSelect();
+
+      if (fileHandleRef) {
+        await writeToExistingHandle();
+      } else {
+        document.getElementById("file-status").textContent =
+          "Kayıt eklendi. Bilgisayarda dosyaya doğrudan yazmak veya indirmek için 'Dosyaya Kaydet' butonunu kullanabilirsin.";
+      }
+    }
+
+    function buildFileContent(format) {
+      if (format === "csv") {
+        const header = "ID,TarihSaat,Deneme,AdSoyad,Telefon,Alan,IlIlce";
+        const rows = registrations.map(r =>
+          [r.id, r.createdAt, r.exam, r.name, r.phone, r.track, r.city]
+            .map(v => `"${String(v).replace(/"/g, '""')}"`)
+            .join(",")
+        );
+        return [header, ...rows].join("\n");
+      }
+      return JSON.stringify(registrations, null, 2);
+    }
+
+    async function writeToExistingHandle() {
+      try {
+        const writable = await fileHandleRef.createWritable();
+        await writable.write(JSON.stringify(registrations, null, 2));
+        await writable.close();
+        document.getElementById("file-status").textContent =
+          `Kayıt doğrudan "${fileHandleRef.name}" dosyasına yazıldı.`;
+      } catch (err) {
+        document.getElementById("file-status").textContent =
+          "Dosyaya otomatik yazma izni yenilenmedi; 'Dosyaya Kaydet' ile yeniden seçebilirsin.";
+      }
+    }
+
+    async function saveRegistrationsToFile(format) {
+      if (registrations.length === 0) {
+        alert("Dosyaya kaydedilecek en az bir kayıt eklemelisin.");
+        return;
+      }
+      const filename = format === "csv" ? "bariyer-deneme-kayitlari.csv" : "bariyer-deneme-kayitlari.json";
+      const content = buildFileContent(format);
+
+      if (format === "json" && "showSaveFilePicker" in window) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{ description: "JSON Dosyası", accept: { "application/json": [".json"] } }]
+          });
+          fileHandleRef = handle;
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          document.getElementById("file-status").textContent =
+            `"${handle.name}" dosyası kaydedildi (bundan sonraki yeni kayıtlar da bu dosyaya yazılacak).`;
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      const blob = new Blob([content], {
+        type: format === "csv" ? "text/csv;charset=utf-8;" : "application/json;charset=utf-8;"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById("file-status").textContent = `"${filename}" dosyası indirildi/kaydedildi.`;
+    }
+
+    function clearRegistrations() {
+      registrations = [];
+      localStorage.removeItem("bariyer_exam_registrations");
+      renderRegistrations();
+      document.getElementById("file-status").textContent = "Kayıt listesi temizlendi.";
+    }
+
+    /* Sepet */
     function addToCart(id) {
       const item = books.find(b => b.id === id);
       const existing = cart.find(c => c.id === id);
@@ -657,10 +1393,19 @@
       alert(`Sipariş taslağı hazırlandı:\n\n${summary}\n\nToplam: ${cart.reduce((s, i) => s + i.price * i.qty, 0)} TL`);
     }
 
+    /* Başlat */
+    initTheme();
     renderFilters();
     renderBooks();
     renderAuthors();
+    populateExamSelect();
+    renderRegistrations();
     updateCartUI();
+    renderExams();
+    setInterval(renderExams, 1000);
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(openPopup, 300);
+    });
   </script>
 </body>
 </html>
